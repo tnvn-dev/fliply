@@ -1,0 +1,20 @@
+.card-editor fieldset { margin: 0; padding: 0; min-width: 0; border: none; }
+.card-editor legend { padding: 0 0 8px; }
+.card-editor .form-actions { margin-top: 0; }
+.field-pair, .picker-actions { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.picker-actions { flex: 1; min-width: 0; gap: 8px; }
+.picker-actions button { padding-inline: 8px; font-size: .85rem; }
+.photo-picker, .card-detail { display: flex; align-items: center; gap: 12px; }
+.card-detail { flex-wrap: wrap; padding-bottom: 10px; }
+.card-detail > div:not(.preview) { flex: 1 1 125px; }
+.preview { display: grid; place-items: center; width: 34%; max-width: 138px; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: #f3f2fc; color: var(--muted); }
+.preview .photo, .gallery-grid .photo { min-height: 0; min-width: 0; }
+.gallery { margin-top: 14px; gap: 10px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gallery-grid button { display: block; aspect-ratio: 4/3; width: 100%; border-radius: 10px; overflow: hidden; background: var(--soft); }
+.gallery-grid .photo { object-fit: cover; }
+.gallery-grid button:hover { outline: 2px solid var(--accent); }
+@media (min-width: 530px) {
+  .field-pair, .picker-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

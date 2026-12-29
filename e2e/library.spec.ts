@@ -1,0 +1,155 @@
+import { expect, test, type Page } from '@playwright/test';
+import { checkLayout, press, setGoal } from './controls';
+
+async function storedPhotoCount(page: Page) {
+  return page.evaluate(async () => {
+    const request = indexedDB.open('fliply');
+    return new Promise<number>((resolve, reject) => {
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const database = request.result;
+        const count = database.transaction('photos').objectStore('photos').count();
+        count.onsuccess = () => resolve(count.result);
+        count.onerror = () => reject(count.error);
+        database.close();
+      };
+    });
+  });
+}
+
+async function enterCard(page: Page, word: string, meaning: string) {
+  const dialog = page.getByRole('dialog');
+  await dialog.locator('input[name=word]').fill(word);
+  await dialog.locator('input[name=meaningVi]').fill(meaning);
+}
+
+test('manage a deck, compress a photo, reuse it, and only delete the last reference', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await press(page, 'Tạo bộ thẻ');
+  const dialog = page.getByRole('dialog');
+  const deckName = dialog.locator('input[name=name]');
+  await deckName.fill('   ');
+  await press(page, 'Lưu');
+  await expect(dialog.getByRole('alert')).toContainText('khoảng trắng');
+  await deckName.fill('My words');
+  await press(page, 'Lưu');
+  await press(page, 'Thêm thẻ đầu tiên');
+  await checkLayout(page);
+  await enterCard(page, '  ', 'nhà bếp');
+  await press(page, 'Lưu');
+  await expect(dialog.getByRole('alert')).toContainText('khoảng trắng');
+  await enterCard(page, 'kitchen', 'nhà bếp');
+  await press(page, 'Lưu');
+  await expect(dialog.getByRole('alert')).toContainText('Chọn một ảnh');
+  await dialog.locator('input[type=file]').setInputFiles('public/covers/kitchen.webp');
+  const preview = dialog.locator('.preview img');
+  await expect(preview).toBeVisible();
+  const size = await preview.evaluate(async node => {
+    const image = node as HTMLImageElement;
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  });
+  expect(size[0]).toBeLessThanOrEqual(640);
+  expect(size[1]).toBeLessThanOrEqual(480);
+  await dialog.locator('textarea[name=example]').fill('This is my kitchen.');
+  await press(page, 'Lưu');
+  await expect.poll(() => storedPhotoCount(page)).toBe(1);
+  await press(page, 'Thêm thẻ');
+  await enterCard(page, 'kitchenette', 'bếp nhỏ');
+  await press(page, 'Kho ảnh');
+  await dialog.getByRole('searchbox').fill('nhà bếp');
+  await press(page, 'Ảnh của thẻ kitchen');
+  await expect(preview).toBeVisible();
+  await press(page, 'Lưu');
+  await expect(page.locator('.word-list li')).toHaveCount(2);
+  await press(page, 'Tùy chọn cho My words');
+  await press(page, 'Đổi tên bộ thẻ');
+  await deckName.fill('Cooking');
+  await press(page, 'Lưu');
+  await expect(page.getByRole('heading', { name: 'Cooking' })).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.word-list li')).toHaveCount(2);
+  await expect.poll(() => storedPhotoCount(page)).toBe(1);
+  await press(page, 'Tùy chọn cho kitchen');
+  await expect(dialog).toContainText('This is my kitchen.');
+  await press(page, 'Xóa thẻ');
+  await press(page, 'Hủy');
+  await expect(page.locator('.word-list li')).toHaveCount(2);
+  await press(page, 'Tùy chọn cho kitchen');
+  await press(page, 'Xóa thẻ');
+  await press(page, 'Xóa');
+  await expect(page.locator('.word-list li')).toHaveCount(1);
+  await page.locator('header select').selectOption('en');
+  await press(page, 'Options for kitchenette');
+  await expect(preview).toBeVisible();
+  await press(page, 'Edit card');
+  await enterCard(page, 'compact kitchen', 'gian bếp nhỏ');
+  await press(page, 'Save');
+  await expect(page.locator('.word-list')).toContainText('gian bếp nhỏ');
+  await press(page, 'Options for Cooking');
+  await press(page, 'Delete deck');
+  await expect(dialog).toContainText('its 1 card and progress');
+  await press(page, 'Cancel');
+  await press(page, 'Study deck');
+  await press(page, 'Flip card');
+  await expect(page.locator('.visual img')).toBeVisible();
+  await expect(page.locator('.answer')).toContainText('gian bếp nhỏ');
+  await press(page, 'Got it');
+  await press(page, 'Back home', 'link');
+  await expect(page.locator('.deck-tile').last()).toContainText('1/1');
+  await press(page, 'Open Cooking', 'link');
+  await press(page, 'Options for compact kitchen');
+  await press(page, 'Delete card');
+  await press(page, 'Delete');
+  await expect(page.getByRole('button', { name: 'Add first card' })).toBeVisible();
+  await expect.poll(() => storedPhotoCount(page)).toBe(0);
+  await press(page, 'Options for Cooking');
+  await press(page, 'Delete deck');
+  await expect(dialog).toContainText('0 cards');
+  await press(page, 'Delete');
+  await expect(page.locator('.deck-tile')).toHaveCount(3);
+  await page.reload();
+  await expect(page.locator('.deck-tile')).toHaveCount(3);
+  expect(errors).toEqual([]);
+});
+
+test('rotate during study and manage a bookmarked card with long text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  await setGoal(page, 1);
+  await press(page, 'Bắt đầu học');
+  await press(page, 'Lưu thẻ');
+  await press(page, 'Lật thẻ');
+  await page.setViewportSize({ width: 568, height: 320 });
+  await expect(page.locator('.answer h3')).toHaveText('máy điều hoà');
+  await checkLayout(page);
+  await press(page, 'Đã nhớ');
+  await press(page, 'Về trang chủ', 'link');
+  await checkLayout(page);
+  await press(page, 'Đã lưu', 'link');
+  await expect(page.locator('.word-list li')).toHaveCount(1);
+  await page.locator('header select').selectOption('en');
+  await checkLayout(page);
+  await press(page, 'Options for air conditioner');
+  await press(page, 'Edit card');
+  await checkLayout(page);
+  const longWord = 'unbroken'.repeat(14);
+  await enterCard(page, longWord, 'nghĩa tiếng Việt rất dài '.repeat(8));
+  await press(page, 'Save');
+  await expect(page.locator('.word strong')).toHaveText(longWord);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await checkLayout(page);
+  await press(page, 'Study these cards');
+  await expect(page.locator('.recall h2')).toHaveText(longWord);
+  await checkLayout(page);
+  await press(page, 'Flip card');
+  await checkLayout(page);
+  await press(page, 'Unsave card');
+  await press(page, 'Got it');
+  await press(page, 'Back home', 'link');
+  await press(page, 'Saved', 'link');
+  await expect(page.getByRole('heading', { name: 'No saved cards yet' })).toBeVisible();
+  expect(await storedPhotoCount(page)).toBe(0);
+});

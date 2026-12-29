@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vite/
+.wrangler/
+playwright-report/
+test-results/
+*.local
+*.log
+*.zip
+.env*
+.dev.vars*

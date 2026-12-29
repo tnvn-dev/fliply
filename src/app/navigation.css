@@ -1,0 +1,41 @@
+.site-header { background: white; border-bottom: 1px solid var(--line); }
+.header-inner, .tools, nav { display: flex; align-items: center; }
+.header-inner { min-height: 66px; justify-content: space-between; padding-top: env(safe-area-inset-top); }
+.header-inner .brand { color: #4e3bc1; font-weight: 800; font-size: 1.42rem; gap: 5px; letter-spacing: -.055em; }
+.brand img { height: auto; width: 32px; }
+.tools { gap: 3px; }
+.tools .streak { position: relative; color: #a04512; gap: 4px; padding-inline: 9px; font-size: .78rem; border-radius: 22px; isolation: isolate; }
+.tools .streak::before { content: ''; background: #fff2df; border-radius: inherit; position: absolute; inset: 5px 0; z-index: -1; }
+.streak svg { color: #f8802a; }
+.header-inner .language, .settings .language { position: relative; gap: 5px; padding-inline: 6px; font-size: .84rem; }
+.language select { cursor: pointer; position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
+nav { z-index: 5; position: fixed; inset: auto 0 0; background: white; box-shadow: 0 -2px 15px #332f5108;
+  border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+.site-header nav a { flex: 1; flex-direction: column; min-height: 54px; font-size: .75rem; gap: 4px; color: var(--muted); }
+.site-header nav a[aria-current] { color: #5942ca; background: var(--soft); }
+@media (max-width: 859px) { nav.in-study { display: none; } }
+@media (max-width: 360px) {
+  .tools { gap: 0; }
+  .tools .streak { font-size: .72rem; padding-inline: 7px; }
+  .tools .streak svg { width: 16px; }
+  .tools .language > svg:first-child { display: none; }
+}
+@media (min-width: 600px) {
+  .header-inner { min-height: 76px; }
+  .tools { gap: 12px; }
+  .tools .streak { padding-inline: 14px; font-size: .88rem; gap: 7px; }
+  .tools .streak::before { inset-block: 3px; }
+  .header-inner .brand { font-size: 1.75rem; gap: 8px; }
+  .brand img { width: 40px; }
+}
+@media (min-width: 860px) {
+  .header-inner { min-height: 82px; }
+  nav { position: static; border: 0; padding: 0; box-shadow: none; gap: 4px; }
+  .site-header nav a { font-size: .92rem; gap: 8px; padding: 10px clamp(10px, 1.4vw, 20px); min-height: 44px; flex-direction: row; flex: none; }
+  .tools { gap: 6px; }
+}
+@media (min-width: 1050px) {
+  .tools { gap: 14px; }
+  .header-inner .language { padding-inline: 10px; gap: 7px; }
+  nav { margin-left: 6%; }
+}

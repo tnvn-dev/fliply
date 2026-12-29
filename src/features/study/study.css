@@ -1,0 +1,64 @@
+.study, .results { margin: auto; width: min(100%, 614px); text-align: center; }
+.study-head h1 { font-size: clamp(1rem, 2vw, 1.2rem); }
+.study-progress { margin: 8px 4px 16px; gap: 16px; font-size: .86rem; font-weight: 700; color: var(--muted); }
+.study-progress progress { background: #e5e3f3; }
+.notice { font-size: .9rem; margin-bottom: 8px; }
+.flashcard, .results { border: 1px solid var(--line); background: white; border-radius: 22px; box-shadow: var(--shadow); }
+.flashcard { padding: 10px 14px 24px; display: flex; flex-direction: column; min-height: clamp(300px, 55svh, 490px); }
+.part:not(:empty) { padding: 6px 12px; background: #f1eeff; color: #533fc0; font-size: .8rem; border-radius: 18px; font-weight: 700; }
+.flash-tools { padding-left: 4px; }
+.recall { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 2vh, 20px); }
+.recall h2 { font-size: clamp(1.75rem, 7.8vw, 2.8rem); line-height: 1.24; }
+.recall p { font-size: .94rem; }
+.recall > * { max-width: 100%; }
+.recall .hint { font-size: .88rem; }
+.visual { display: grid; place-items: center; }
+.visual.shown { position: relative; width: min(100%, 37svh, 340px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 15px; background: #f6f6fb; }
+.visual .photo { position: absolute; inset: 0; }
+.visual .info { position: absolute; bottom: 0; right: 0; color: #201944; isolation: isolate; }
+.visual .info::before { background: #fffe; border-radius: 50%; inset: 7px; content: ''; position: absolute; z-index: -1; }
+.flipped h2, .recall:has(.shown) h2 { font-size: clamp(1.42rem, 5.5vw, 1.95rem); }
+.answer { animation: reveal .2s ease-out; }
+.answer h3 { color: var(--accent); font-size: clamp(1.25rem, 5vw, 1.65rem); }
+.answer p { margin-top: 7px; }
+.answer p[lang=en] { color: var(--ink); }
+@keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
+.attribution .photo-credit { justify-content: center; }
+.attribution p { font-size: .8rem; }
+.grade-actions { display: flex; gap: 10px; margin-top: 8px; position: sticky; bottom: 0; padding: 9px 0 max(10px, env(safe-area-inset-bottom)); background: #f8f9fe; }
+.grade-actions button { flex: 1; min-height: 54px; border-radius: 15px; padding-inline: 9px; font-size: 1rem; }
+.grade-actions .retry { background: #ffedd6; color: #90400c; }
+.grade-actions .success { background: #137457; color: white; }
+.grade-actions .success:hover { background: #0f6149; }
+.grade-actions .retry:hover { background: #ffe3be; }
+.results { margin-top: min(6vh, 48px); align-items: center; padding: 26px 16px; max-width: 520px; gap: 13px; }
+.results > button, .results > a { width: min(100%, 344px); }
+.trophy { border-radius: 50%; color: #9a5307; background: #fff0cc; padding: 18px; display: grid; }
+.totals { margin: 8px 0; flex-wrap: wrap; justify-content: center; }
+.totals span { display: flex; align-items: center; font-size: .875rem; gap: 6px; font-weight: 650; padding: 7px; }
+.totals svg { color: #137457; }
+.totals span + span svg { color: #90400c; }
+@media (min-width: 600px) {
+  .flashcard { padding: 16px 24px 32px; border-radius: 28px; }
+  .grade-actions { gap: 16px; margin-top: 13px; }
+  .results { padding: 40px; }
+}
+@media (max-height: 650px) {
+  .flashcard { min-height: 260px; padding-block: 4px 16px; }
+  .study-progress { margin-block: 3px 10px; }
+  .recall { gap: 10px; }
+  .grade-actions { margin-top: 2px; }
+}
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 500px) {
+  .page-study.shell { padding-top: 0; }
+  .study { width: min(100%, 840px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 12px; }
+  .study .study-head h1 { font-size: .9rem; }
+  .study-progress { margin: 0; }
+  .flashcard, .notice, .grade-actions { grid-column: 1 / -1; }
+  .flashcard { min-height: 160px; padding: 4px 16px 11px; }
+  .recall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .recall .visual { grid-row: 1 / 3; grid-column: 2; justify-self: center; }
+  .recall .visual.shown { width: min(100%, 39svh); }
+  .recall .hint { justify-self: center; }
+  .grade-actions button { min-height: 46px; }
+}
