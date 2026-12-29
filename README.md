@@ -53,12 +53,12 @@ Nếu máy mới chưa có trình duyệt cho Playwright, chạy `npx playwright
 
 ## Triển khai tự động với GitHub và Cloudflare
 
-Website là ứng dụng tĩnh: Cloudflare chỉ cần chạy `npm run build` và phục vụ thư mục `dist`. Cấu hình [wrangler.jsonc](wrangler.jsonc) đã đặt sẵn tên Worker `fliply`, thư mục tài sản `dist` và Node `22.12.0` trong [.nvmrc](.nvmrc). Không có máy chủ hay biến bí mật phía máy chủ.
+Website là ứng dụng tĩnh: Cloudflare chỉ cần chạy `npm run build` và phục vụ thư mục `dist`. Cấu hình [wrangler.jsonc](wrangler.jsonc) đã đặt sẵn tên Worker `fliply`, thư mục tài sản `dist` và Node `24.16.0` trong [.nvmrc](.nvmrc). Không có máy chủ hay biến bí mật phía máy chủ.
 
 1. Tạo một kho **GitHub trống** (không thêm README hay `.gitignore`), rồi đẩy nhánh `main` của dự án lên kho đó.
 2. Trong Cloudflare, mở **Workers & Pages → Create application → From Git repository** và cấp quyền cho Cloudflare đọc kho vừa tạo.
 3. Chọn kho GitHub và đặt tên ứng dụng `fliply` (trùng `name` trong `wrangler.jsonc`). Giữ nhánh sản xuất là `main`, thư mục gốc `/`.
-4. Với lệnh build, dùng `npm run build`; với lệnh deploy, dùng `npx wrangler deploy`. Nếu bảng nhập liệu có mục Node version, đặt `22.12.0` (hoặc thêm biến build `NODE_VERSION=22.12.0`).
+4. Với lệnh build, dùng `npm run build`; với lệnh deploy, dùng `npx wrangler deploy`. Nếu bảng nhập liệu có mục Node version, đặt `24.16.0` (hoặc thêm biến build `NODE_VERSION=24.16.0`).
 5. Hoàn tất tạo ứng dụng. Từ đó mỗi lần đẩy commit lên `main`, Cloudflare cài thư viện, build và phát hành bản mới. Pull request hoặc nhánh khác có thể tạo bản xem trước nếu bật trong cài đặt Git.
 
 Địa chỉ Workers thường có dạng `https://fliply.<tên-tài-khoản>.workers.dev`. Khi đổi tên Worker, sửa `name` trong `wrangler.jsonc` rồi commit để Cloudflare tạo Worker mới. Tên miền riêng có thể nối sau trong phần cài đặt tên miền của Worker. Dữ liệu học vẫn nằm riêng trong trình duyệt ở từng địa chỉ; dữ liệu ở bản chạy cục bộ không được chuyển lên đám mây.
