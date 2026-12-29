@@ -50,7 +50,9 @@ export function restoreSession(library: Library, hasCard: (id: string) => boolea
   if (!session) return library;
   const cardIds = session.cardIds.filter(hasCard);
   const currentCardIndex = session.cardIds.slice(0, session.currentCardIndex).filter(hasCard).length;
-  return { ...library, session: cardIds.length ? { ...session, cardIds, currentCardIndex } : undefined };
+  const currentCardId = session.cardIds[session.currentCardIndex];
+  const outcome = cardIds[currentCardIndex] === currentCardId ? session.outcome : undefined;
+  return { ...library, session: cardIds.length ? { ...session, cardIds, currentCardIndex, outcome } : undefined };
 }
 
 export function toggleStar(library: Library, cardId: string): Library {

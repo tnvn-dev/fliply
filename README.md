@@ -15,8 +15,12 @@ Mở địa chỉ **Local** do Vite in ra, thường là http://localhost:5173/.
 ## Học thử
 
 1. Đổi mục tiêu hôm nay thành **3 thẻ**, rồi chọn **Bắt đầu học**.
-2. Thử nhớ nghĩa trước khi lật. **Gợi ý bằng ảnh** chỉ mở ảnh, chưa hiện nghĩa. Sau khi lật, chọn **Cần ôn** cho một thẻ và **Đã nhớ** cho hai thẻ còn lại.
-3. Cuối lượt, chọn **Ôn các từ chưa nhớ**. Chỉ thẻ cần ôn xuất hiện. Kết quả mới thay thế kết quả trước đó của thẻ này.
+2. Nhìn ảnh, nhập từ hoặc cụm từ tiếng Anh rồi nhấn **Kiểm tra** hoặc Enter. Có thể mở **Gợi ý bằng phiên âm** mà không mất lượt. Nếu sai hoặc bỏ trống, bạn được thử lại.
+3. Nhập đúng hai thẻ đầu. Ở thẻ thứ ba, chọn **Lật thẻ** để xem đáp án và bỏ qua. Sau mỗi đáp án, chọn **Tiếp theo**. Cuối lượt, chọn **Ôn thẻ đã bỏ qua** để thử lại đúng thẻ thứ ba.
+
+**Tiến độ từng thẻ:** đúng 1–19 lần là **Đã học**, đủ 20 lần là **Đã nhớ**. Mỗi lần thẻ xuất hiện chỉ được cộng tối đa một lần. Có thể học lại ngay trong ngày. Lật thẻ không cộng hay trừ lần đúng, nhưng đánh dấu **Cần ôn** đến khi bạn nhập đúng ở lượt sau. Tải lại trang sau khi xem đáp án không mở lại ô nhập cho lượt đó.
+
+**Mục tiêu ngày** chỉ tính mỗi thẻ gõ đúng một lần trong ngày, độc lập với mốc 20 lần của từng thẻ. Với dữ liệu cũ, thẻ từng tự đánh dấu **Đã nhớ** có ghi chú trong phần chi tiết, không được quy đổi thành lần gõ đúng. Các thẻ **Cần ôn** vẫn nằm trong danh sách ôn.
 
 Đổi ngôn ngữ ở đầu trang chỉ thay đổi giao diện, không dịch lại từ tiếng Anh, nghĩa tiếng Việt hoặc nội dung tự nhập.
 
@@ -33,7 +37,8 @@ Mở địa chỉ **Local** do Vite in ra, thường là http://localhost:5173/.
 
 Giữ định dạng **UTF-8**, cột cách nhau bằng **tab**, mỗi bản ghi một dòng. Khi sửa chính tả hay đổi thứ tự, giữ nguyên `id` vì tiến độ gắn với mã này. Khi thêm từ hoặc nghĩa mới, dùng `id` mới không trùng trong toàn bộ kho, kể cả khi từ tiếng Anh trùng nhau. Không tái sử dụng mã của thẻ đã xóa cho một nghĩa khác.
 
-- Mỗi thẻ cần `id`, `word`, `part_of_speech`, `meaning_vi` và `image_id`. Có thể thêm cột `example` và `translation` cho câu ví dụ và bản dịch.
+- Mỗi thẻ mặc định cần `id`, `word`, `part_of_speech`, `meaning_vi`, `image_id` và `ipa`. Có thể thêm cột `example` và `translation` cho câu ví dụ và bản dịch. Nếu `word` có nhiều cách viết hoặc tên gọi, ngăn cách bằng `/` (ví dụ `fridge/refrigerator`); nhập một trong hai là đủ. Khi chấm, ứng dụng bỏ qua khác biệt chữ hoa, khoảng trắng thừa và dấu nháy đơn, coi dấu gạch nối như khoảng trắng.
+- Cột `ipa` ghi phiên âm trong dấu `/…/`, ví dụ `/ˈfrɪdʒ/, /rəˈfrɪdʒɝˌeɪtɝ/`. Nguồn: [ipa-dict, tiếng Anh Mỹ](https://github.com/open-dict-data/ipa-dict#credits), dựa trên cmudict-ipa và CMUdict. Một số ký hiệu đã được chuẩn hóa, một số cụm từ và chữ viết tắt đã được ghép hoặc hiệu chỉnh thủ công. Xem [ghi công và giấy phép](public/ipa-licenses.txt). Phiên âm nằm sẵn trong ứng dụng, không cần gửi câu trả lời đi tra cứu. Với thẻ tự tạo, phiên âm là tùy chọn; nếu để trống, nút gợi ý sẽ không hiện.
 - Tra `image_id` trong [images.tsv](data/images.tsv). Các thẻ cùng nghĩa có thể dùng chung mã ảnh. Với ảnh mới, đặt một bản WebP đã tối ưu trong [public/images/](public/images/) và thêm một dòng mô tả Việt–Anh, nguồn, tác giả, giấy phép, liên kết giấy phép và cách chỉnh sửa. Cột `file` dùng dạng `images/ten-anh.webp`. Chỉ dùng ảnh cho phép chỉnh sửa và phân phối lại; giữ đúng điều kiện ghi công và chia sẻ cùng giấy phép nếu có.
 - Muốn thêm chủ đề, tạo tệp TSV cùng cấu trúc và đăng ký `id`, `name_en`, `name_vi`, `file` trong [topics.tsv](data/topics.tsv). Không dùng tên đã dịch làm mã. Dữ liệu được đóng gói lúc build; chạy lại `npm run build` để cập nhật bản preview.
 

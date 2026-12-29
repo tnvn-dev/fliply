@@ -1,15 +1,30 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import { createLibrary, type Library } from '../../shared/model';
+import { createLibrary, type CardProgress, type Library } from '../../shared/model';
 
 // WebKit can reject Blob writes even when IndexedDB itself is available.
 type StoredPhoto = Blob | { bytes: ArrayBuffer; type: string };
 
+type StoredLibrary = Omit<Library, 'progressByCardId'> & {
+  progressByCardId: Record<string, CardProgress | 'known' | 'review'>;
+};
+
+// Old self-ratings are not evidence of typed answers. Persist the conversion on the next normal save.
+export function restoreLibrary(saved: StoredLibrary): Library {
+  const progressByCardId: Library['progressByCardId'] = {};
+  for (const [cardId, value] of Object.entries(saved.progressByCardId)) {
+    if (value === 'known') progressByCardId[cardId] = { correctCount: 0, hasSelfRating: true };
+    else if (value === 'review') progressByCardId[cardId] = { correctCount: 0, shouldReview: true };
+    else progressByCardId[cardId] = value;
+  }
+  return { ...saved, progressByCardId };
+}
+
 interface FlashcardDatabase extends DBSchema {
-  state: { key: string; value: { revision: number; library: Library } };
+  state: { key: string; value: { revision: number; library: StoredLibrary } };
   photos: { key: string; value: StoredPhoto };
 }
 
-export function getPersonalPhotoIds(library: Library) {
+export function getPersonalPhotoIds(library: Pick<Library, 'changesByCardId'>) {
   return new Set(Object.values(library.changesByCardId)
     .map(({ card }) => card.imageId).filter(id => id?.startsWith('photo-')));
 }
@@ -33,7 +48,7 @@ export class LibraryStore {
     const saved = await database.get('state', 'current');
     this.revision = saved?.revision ?? 0;
     this.database = database;
-    return saved?.library ?? createLibrary();
+    return saved ? restoreLibrary(saved.library) : createLibrary();
   }
 
   stagePhoto(id: string, blob: Blob) {

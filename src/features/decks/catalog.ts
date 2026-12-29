@@ -32,7 +32,7 @@ export const catalog: Deck[] = getRows('topics.tsv').map(topic => ({
     .map(([key, value]) => [key.slice(5), value])),
   cover: covers[topic.id] ? `${import.meta.env.BASE_URL}covers/${covers[topic.id]}.webp` : undefined,
   cards: getRows(topic.file).map(row => ({
-    id: row.id, word: row.word, meaningVi: row.meaning_vi,
+    id: row.id, word: row.word, ipa: row.ipa, meaningVi: row.meaning_vi,
     partOfSpeech: row.part_of_speech, imageId: row.image_id,
     example: row.example, translation: row.translation,
   })),

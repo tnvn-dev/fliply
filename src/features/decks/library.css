@@ -13,7 +13,9 @@
 .word strong { font-size: 1rem; }
 .word span { color: var(--muted); font-size: .9rem; font-weight: 500; }
 .word:hover strong { color: var(--accent); }
-.word-list .badge { display: inline-flex; gap: 5px; align-items: center; justify-self: start; grid-row: 2; grid-column: 1/-1; font-size: .76rem; font-weight: 650; color: #53536b; background: #f1f2f8; padding: 4px 9px; border-radius: 20px; }
+.card-badges { display: flex; flex-wrap: wrap; gap: 5px; grid-row: 2; grid-column: 1/-1; }
+.word-list .badge { display: inline-flex; gap: 5px; align-items: center; font-size: .76rem; font-weight: 650; color: #53536b; background: #f1f2f8; padding: 4px 9px; border-radius: 20px; }
+.word-list .learned { color: var(--accent); background: var(--soft); }
 .word-list .known { color: #0c664b; background: #e1f7ed; }
 .word-list .review { color: #92410c; background: #fff1d9; }
 .library .show-more { margin: 20px auto; display: flex; }
@@ -21,7 +23,7 @@
   .filters { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .filters label { grid-column: 1/-1; }
   .word-list li { grid-template-columns: minmax(0, 1fr) auto auto auto; }
-  .word-list .badge { grid-column: 2; grid-row: 1; margin-right: 8px; }
+  .card-badges { max-width: 135px; grid-column: 2; grid-row: 1; margin-right: 8px; }
 }
 @media (min-width: 760px) {
   .filters { display: flex; }
@@ -29,5 +31,5 @@
   .filters select { width: auto; max-width: 32%; }
   .word-list li { padding: 12px 18px 12px 24px; }
   .word-list .word { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; }
-  .word-list .badge { margin-inline: 12px; }
+  .card-badges { margin-inline: 12px; }
 }

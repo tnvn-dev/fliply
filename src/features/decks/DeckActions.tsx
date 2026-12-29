@@ -7,7 +7,7 @@ import { Modal } from '../../shared/Modal';
 import { getDeckName, type Card, type Deck } from '../../shared/model';
 import { PhotoView, photosById } from '../../shared/PhotoView';
 import { PhotoCredit } from '../../shared/PhotoCredit';
-import { selectReviewCards, startSession } from '../study/progress';
+import { MASTERED_CORRECT_COUNT, selectReviewCards, startSession } from '../study/progress';
 import { saveDeck, removeItems } from './library';
 
 interface Props {
@@ -39,17 +39,21 @@ export function DeckActions({ action, deck, card }: Props) {
   }
   const missed = selectReviewCards(deck.cards, library.progressByCardId);
   const photo = card && photosById.get(card.imageId);
+  const progress = card && library.progressByCardId[card.id];
   return <Modal title={card?.word ?? name} onClose={close}>
     <div className="menu-list">
       {card ? <>
         <div className="card-detail">
           <div className="preview"><PhotoView imageId={card.imageId} /></div>
           <div><strong lang="vi">{card.meaningVi}</strong>
+            {card.ipa && <p className="ipa" lang="en">{card.ipa}</p>}
             {card.partOfSpeech && <p>{t(`pos.${card.partOfSpeech}`, { defaultValue: card.partOfSpeech })}</p>}
             {card.example && <p lang="en">{card.example}</p>}
             {card.translation && <p lang="vi">{card.translation}</p>}
           </div>
         </div>
+        <p>{t('study.correctCount', { current: progress?.correctCount ?? 0, total: MASTERED_CORRECT_COUNT })}</p>
+        {progress?.hasSelfRating && <p>{t('study.selfRating')}</p>}
         {photo && <PhotoCredit photo={photo} />}
         <button onClick={() => open({ type: 'cardForm', deck, card })}><Pencil />{t('common.editCard')}</button>
       </> : <>

@@ -36,3 +36,9 @@ it('resolves the correct local asset, bilingual alt text and source metadata for
       photo.license, photo.licenseUrl, photo.changes].every(field => field?.trim()), photo.id).toBe(true);
   }
 });
+
+it('has a non-empty IPA hint for every bundled card, including alternate pronunciations', () => {
+  for (const card of catalog.flatMap(deck => deck.cards)) {
+    expect(card.ipa, card.id).toMatch(/^\/[^/]+\/(?:, \/[^/]+\/)*$/u);
+  }
+});

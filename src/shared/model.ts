@@ -4,6 +4,7 @@ export interface Card {
   meaningVi: string;
   partOfSpeech: string;
   imageId: string;
+  ipa?: string;
   example?: string;
   translation?: string;
 }
@@ -27,14 +28,20 @@ export interface Photo {
   changes?: string;
 }
 
-export type Grade = 'known' | 'review';
-export type Progress = Record<string, Grade>;
+export interface CardProgress {
+  correctCount: number;
+  shouldReview?: boolean;
+  hasSelfRating?: boolean;
+}
+
+export type Progress = Record<string, CardProgress>;
 
 export interface StudySession {
   deckId?: string;
   mode: 'daily' | 'deck' | 'review';
   cardIds: string[];
   currentCardIndex: number;
+  outcome?: 'correct' | 'skipped';
 }
 
 // Personal edits are overlaid on the bundled decks. Unedited TSV rows stay up to date.

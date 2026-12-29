@@ -16,6 +16,14 @@ export function Credits() {
   const { open } = useWorkspace();
   return <Modal title={t('common.photos')} onClose={() => open(null)} isWide>
     <div className="credits stack">
+      <h3>{t('credits.ipa')}</h3>
+      <p>{t('credits.ipaSource')}</p>
+      <div className="inline">
+        <a href="https://github.com/open-dict-data/ipa-dict#credits" target="_blank" rel="noreferrer">ipa-dict</a>
+        <a href="https://github.com/lingz/cmudict-ipa" target="_blank" rel="noreferrer">cmudict-ipa</a>
+        <a href="https://www.speech.cs.cmu.edu/cgi-bin/cmudict" target="_blank" rel="noreferrer">CMUdict</a>
+        <a href={import.meta.env.BASE_URL + 'ipa-licenses.txt'} target="_blank" rel="noreferrer">{t('credits.ipaLicenses')}</a>
+      </div>
       <p>{t('credits.edited')}</p>
       <p>{t('credits.sameLicense')}</p>
       <h3>{t('credits.covers')}</h3>

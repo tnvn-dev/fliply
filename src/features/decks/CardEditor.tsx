@@ -97,7 +97,7 @@ export function CardEditor({ deck, card }: { deck: Deck; card?: Card }) {
     const nextCard: Card = {
       id: card?.id ?? createId('card'), imageId: selection.imageId,
       word: read('word'), meaningVi: read('meaningVi'), partOfSpeech: read('partOfSpeech'),
-      example: read('example'), translation: read('translation'),
+      ipa: read('ipa'), example: read('example'), translation: read('translation'),
     };
     if (selection.blob) store.stagePhoto(selection.imageId, selection.blob);
     await update(previous => saveCard(previous, deck.id, nextCard));
@@ -125,6 +125,8 @@ export function CardEditor({ deck, card }: { deck: Deck; card?: Card }) {
         </div>
         {isGalleryOpen && <Gallery onSelect={imageId => selectPhoto({ imageId })} />}
       </fieldset>
+      <label>{t('editor.ipa')}<input name="ipa" lang="en" spellCheck={false}
+        defaultValue={card?.ipa} placeholder={t('editor.optional')} /></label>
       <label>{t('editor.pos')}
         <select name="partOfSpeech" defaultValue={card?.partOfSpeech ?? ''}>
           <option value="">{t('editor.optional')}</option>

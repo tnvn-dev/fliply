@@ -1,53 +1,53 @@
-﻿id	word	part_of_speech	meaning_vi	image_id
-family-and-friends-001	aunt	n	cô, dì	aunt
-family-and-friends-002	boy	n	cậu bé, bé trai	boy
-family-and-friends-003	brother	n	anh/em trai	brothers
-family-and-friends-004	child	n	đứa trẻ	child
-family-and-friends-005	children	n	trẻ em (số nhiều)	children
-family-and-friends-006	cousin	n	anh/chị/em họ	cousins
-family-and-friends-007	dad/daddy	n	bố	father
-family-and-friends-008	daughter	n	con gái	daughter
-family-and-friends-009	family	n	gia đình	family
-family-and-friends-010	father	n	bố	father
-family-and-friends-011	friend	n	bạn bè	friends
-family-and-friends-012	friendly	adj	thân thiện	friendly-wave
-family-and-friends-013	girl	n	cô gái, bé gái	girl
-family-and-friends-014	grandchild	n	cháu	grandchild
-family-and-friends-015	granddad/grandad	n	ông	grandfather
-family-and-friends-016	granddaughter	n	cháu gái	granddaughter
-family-and-friends-017	grandfather	n	ông	grandfather
-family-and-friends-018	grandma	n	bà	grandmother
-family-and-friends-019	grandmother	n	bà	grandmother
-family-and-friends-020	grandpa	n	ông	grandfather
-family-and-friends-021	grandparents	n	ông bà	grandparents
-family-and-friends-022	grandson	n	cháu trai	grandson
-family-and-friends-023	granny	n	bà (gọi thân mật)	grandmother
-family-and-friends-024	group	n	nhóm	group
-family-and-friends-025	guest	n	khách	guests
-family-and-friends-026	guy	n	chàng trai	young-man
-family-and-friends-027	husband	n	chồng	husband
-family-and-friends-028	love	n	tình yêu	heart-hands
-family-and-friends-029	love	v	yêu thương	loving-hug
-family-and-friends-030	man	n	người đàn ông	man
-family-and-friends-031	married	v	(đã) kết hôn	wedding-rings
-family-and-friends-032	men	n	những người đàn ông	men
-family-and-friends-033	Miss	n	Cô (chưa lập gia đình)	young-woman
-family-and-friends-034	mom/mommy	n	mẹ (Anh-Mỹ)	mother
-family-and-friends-035	mother	n	mẹ	mother
-family-and-friends-036	Mr	n	Ngài, quý anh/ông	gentleman
-family-and-friends-037	Mrs	n	Quý cô, quý bà	newlyweds
-family-and-friends-038	Ms	n	Cô	businesswoman
-family-and-friends-039	mum/mummy	n	mẹ (Anh-Anh)	mother
-family-and-friends-040	neighbor	n	hàng xóm	neighbors
-family-and-friends-041	nephew	n	cháu trai (con của anh, chị, em)	nephew
-family-and-friends-042	niece	n	cháu gái (con của anh, chị, em)	niece
-family-and-friends-043	parents	n	phụ huynh	parents
-family-and-friends-044	pen-friend	n	bạn qua thư	pen-friend
-family-and-friends-045	sister	n	chị/em gái	sisters
-family-and-friends-046	son	n	con trai	son
-family-and-friends-047	surname	n	họ	family-name
-family-and-friends-048	teenager	n	thiếu niên	teenager
-family-and-friends-049	uncle	n	chú, bác	uncle
-family-and-friends-050	wife	n	vợ	wife
-family-and-friends-051	woman	n	phụ nữ	woman
-family-and-friends-052	women	n	những người phụ nữ	women
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+family-and-friends-001	aunt	n	cô, dì	aunt	/ˈænt/
+family-and-friends-002	boy	n	cậu bé, bé trai	boy	/ˈbɔɪ/
+family-and-friends-003	brother	n	anh/em trai	brothers	/ˈbrəðɝ/
+family-and-friends-004	child	n	đứa trẻ	child	/ˈtʃaɪld/
+family-and-friends-005	children	n	trẻ em (số nhiều)	children	/ˈtʃɪldrən/
+family-and-friends-006	cousin	n	anh/chị/em họ	cousins	/ˈkəzən/
+family-and-friends-007	dad/daddy	n	bố	father	/ˈdæd/, /ˈdædi/
+family-and-friends-008	daughter	n	con gái	daughter	/ˈdɔtɝ/
+family-and-friends-009	family	n	gia đình	family	/ˈfæməli/
+family-and-friends-010	father	n	bố	father	/ˈfɑðɝ/
+family-and-friends-011	friend	n	bạn bè	friends	/ˈfrɛnd/
+family-and-friends-012	friendly	adj	thân thiện	friendly-wave	/ˈfrɛndli/
+family-and-friends-013	girl	n	cô gái, bé gái	girl	/ˈɡɝl/
+family-and-friends-014	grandchild	n	cháu	grandchild	/ˈɡrænˌtʃaɪld/
+family-and-friends-015	granddad/grandad	n	ông	grandfather	/ˈɡrænˌdæd/
+family-and-friends-016	granddaughter	n	cháu gái	granddaughter	/ˈɡrænˌdɔtɝ/
+family-and-friends-017	grandfather	n	ông	grandfather	/ˈɡrænˌfɑðɝ/
+family-and-friends-018	grandma	n	bà	grandmother	/ˈɡrændmɑ/
+family-and-friends-019	grandmother	n	bà	grandmother	/ˈɡrændˌməðɝ/
+family-and-friends-020	grandpa	n	ông	grandfather	/ˈɡrændˌpɑ/
+family-and-friends-021	grandparents	n	ông bà	grandparents	/ˈɡrændˌpɛrənts/
+family-and-friends-022	grandson	n	cháu trai	grandson	/ˈɡrændˌsən/
+family-and-friends-023	granny	n	bà (gọi thân mật)	grandmother	/ˈɡræni/
+family-and-friends-024	group	n	nhóm	group	/ˈɡrup/
+family-and-friends-025	guest	n	khách	guests	/ˈɡɛst/
+family-and-friends-026	guy	n	chàng trai	young-man	/ˈɡaɪ/
+family-and-friends-027	husband	n	chồng	husband	/ˈhəzbənd/
+family-and-friends-028	love	n	tình yêu	heart-hands	/ˈləv/
+family-and-friends-029	love	v	yêu thương	loving-hug	/ˈləv/
+family-and-friends-030	man	n	người đàn ông	man	/ˈmæn/
+family-and-friends-031	married	v	(đã) kết hôn	wedding-rings	/ˈmɛrid/
+family-and-friends-032	men	n	những người đàn ông	men	/ˈmɛn/
+family-and-friends-033	Miss	n	Cô (chưa lập gia đình)	young-woman	/ˈmɪs/
+family-and-friends-034	mom/mommy	n	mẹ (Anh-Mỹ)	mother	/ˈmɑm/, /ˈmɑmi/
+family-and-friends-035	mother	n	mẹ	mother	/ˈməðɝ/
+family-and-friends-036	Mr	n	Ngài, quý anh/ông	gentleman	/ˈmɪstɝ/
+family-and-friends-037	Mrs	n	Quý cô, quý bà	newlyweds	/ˈmɪsɪz/
+family-and-friends-038	Ms	n	Cô	businesswoman	/ˈmɪz/
+family-and-friends-039	mum/mummy	n	mẹ (Anh-Anh)	mother	/ˈməm/, /ˈməmi/
+family-and-friends-040	neighbor	n	hàng xóm	neighbors	/ˈneɪbɝ/
+family-and-friends-041	nephew	n	cháu trai (con của anh, chị, em)	nephew	/ˈnɛfju/
+family-and-friends-042	niece	n	cháu gái (con của anh, chị, em)	niece	/ˈnis/
+family-and-friends-043	parents	n	phụ huynh	parents	/ˈpɛrənts/
+family-and-friends-044	pen-friend	n	bạn qua thư	pen-friend	/ˈpɛn frɛnd/
+family-and-friends-045	sister	n	chị/em gái	sisters	/ˈsɪstɝ/
+family-and-friends-046	son	n	con trai	son	/ˈsən/
+family-and-friends-047	surname	n	họ	family-name	/ˈsɝˌneɪm/
+family-and-friends-048	teenager	n	thiếu niên	teenager	/ˈtiˌneɪdʒɝ/
+family-and-friends-049	uncle	n	chú, bác	uncle	/ˈəŋkəl/
+family-and-friends-050	wife	n	vợ	wife	/ˈwaɪf/
+family-and-friends-051	woman	n	phụ nữ	woman	/ˈwʊmən/
+family-and-friends-052	women	n	những người phụ nữ	women	/ˈwɪmən/

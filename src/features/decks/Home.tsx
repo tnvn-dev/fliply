@@ -3,7 +3,7 @@ import { ArrowRight, Ellipsis, Layers3, Pencil, Play, Plus, RotateCcw, Target } 
 import { useWorkspace } from '../../app/workspace';
 import { getDeckName, type Deck } from '../../shared/model';
 import { Meter } from '../../shared/Meter';
-import { countGrades, getDateKey, selectDailyCards, selectReviewCards, startSession } from '../study/progress';
+import { countProgress, getDateKey, selectDailyCards, selectReviewCards, startSession } from '../study/progress';
 import './home.css';
 
 function DailyGoal() {
@@ -39,7 +39,7 @@ function DeckTile({ deck }: { deck: Deck }) {
   const { t, i18n } = useTranslation();
   const { library, start, open } = useWorkspace();
   const name = getDeckName(deck, i18n.language);
-  const { knownCount } = countGrades(deck.cards, library.progressByCardId);
+  const { knownCount, learnedCount } = countProgress(deck.cards, library.progressByCardId);
   const cardCount = deck.cards.length;
   const progress = `${knownCount}/${cardCount}`;
   const session = library.session;
@@ -59,6 +59,7 @@ function DeckTile({ deck }: { deck: Deck }) {
       <h3><a href={`#library/${encodeURIComponent(deck.id)}`} aria-label={t('decks.open', { name })}>{name}</a></h3>
       <div className="deck-bottom">
         <div className="deck-stats">
+          <div className="row"><span>{t('common.learned')}</span><b>{learnedCount}</b></div>
           <div className="row"><span>{t('home.mastered')}</span><b>{progress}</b></div>
           <Meter label={t('home.mastered')} text={progress} value={knownCount} max={cardCount} />
         </div>

@@ -1,52 +1,52 @@
-﻿id	word	part_of_speech	meaning_vi	image_id
-appliances-001	air conditioner	n	máy điều hoà	air-conditioner
-appliances-002	antenna	n	ăng-ten	antenna
-appliances-003	blender	n	máy xay (sinh tố, trái cây…)	blender
-appliances-004	camera	n	máy ảnh	camera
-appliances-005	cassette	n	băng cát-xét	cassette
-appliances-006	ceiling fan	n	quạt trần	ceiling-fan
-appliances-007	cell phone	n	điện thoại di động	mobile-phone
-appliances-008	clock	n	đồng hồ	clock
-appliances-009	coffee machine	n	máy pha cà phê	coffee-machine
-appliances-010	computer	n	máy vi tính	desktop-computer
-appliances-011	digital camera	n	máy ảnh kĩ thuật số	digital-camera
-appliances-012	dining table	n	bàn ăn	dining-table
-appliances-013	dishwasher	n	máy rửa chén bát	dishwasher
-appliances-014	electric	adj	có điện, thuộc về điện	electric-plug
-appliances-015	electric cooker	n	bếp điện	electric-cooker
-appliances-016	electric drill	n	máy khoan điện	electric-drill
-appliances-017	electric fan	n	quạt điện	electric-fan
-appliances-018	electricity	n	điện, điện lực	electricity
-appliances-019	freezer	n	tủ đông	freezer
-appliances-020	fridge/refrigerator	n	tủ lạnh	refrigerator
-appliances-021	gas cooker	n	bếp ga	gas-stove
-appliances-022	gas stove	n	bếp ga	gas-stove
-appliances-023	hairdryer	n	máy sấy tóc	hairdryer
-appliances-024	heater	n	lò sưởi	heater
-appliances-025	heating	n	hệ thống sưởi	heating
-appliances-026	icebox	n	thùng lạnh, tủ làm lạnh	icebox
-appliances-027	iron	n	bàn ủi	iron
-appliances-028	kettle	n	ấm đun nước	kettle
-appliances-029	lamp	n	đèn	lamp
-appliances-030	laptop	n	máy tính xách tay	laptop
-appliances-031	light bulb	n	đèn dây tóc	light-bulb
-appliances-032	light	n	bóng đèn dài (trên tường hoặc trần nhà)	fluorescent-light
-appliances-033	microwave	n	lò vi sóng	microwave
-appliances-034	mixer	n	máy trộn	mixer
-appliances-035	mobile	n	điện thoại di động	mobile-phone
-appliances-036	MP3 player	n	máy nghe nhạc	mp3-player
-appliances-037	oven	n	lò nướng	oven
-appliances-038	PC	n	máy tính cá nhân	desktop-computer
-appliances-039	pressure cooker	n	nồi áp suất	pressure-cooker
-appliances-040	radio	n	ra-đi-ô	radio
-appliances-041	recorder	n	máy ghi âm	voice-recorder
-appliances-042	scale	n	cái cân	scale
-appliances-043	sewing machine	n	máy may	sewing-machine
-appliances-044	stove	n	bếp lò, lò sưởi	wood-stove
-appliances-045	telephone	n	điện thoại	telephone
-appliances-046	television/TV	n	ti vi	television
-appliances-047	toaster	n	máy nướng bánh mì	toaster
-appliances-048	torch/flashlight	n	đèn pin	flashlight
-appliances-049	vacuum cleaner	n	máy hút bụi	vacuum-cleaner
-appliances-050	video recorder	n	máy quay phim	camcorder
-appliances-051	washing machine	n	máy giặt	washing-machine
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+appliances-001	air conditioner	n	máy điều hoà	air-conditioner	/ˈɛr kənˈdɪʃənər/
+appliances-002	antenna	n	ăng-ten	antenna	/ænˈtɛnə/
+appliances-003	blender	n	máy xay (sinh tố, trái cây…)	blender	/ˈblɛndɝ/
+appliances-004	camera	n	máy ảnh	camera	/ˈkæmɝə/
+appliances-005	cassette	n	băng cát-xét	cassette	/kəˈsɛt/
+appliances-006	ceiling fan	n	quạt trần	ceiling-fan	/ˈsilɪŋ fæn/
+appliances-007	cell phone	n	điện thoại di động	mobile-phone	/ˈsɛl foʊn/
+appliances-008	clock	n	đồng hồ	clock	/ˈklɑk/
+appliances-009	coffee machine	n	máy pha cà phê	coffee-machine	/ˈkɑfi məˈʃin/
+appliances-010	computer	n	máy vi tính	desktop-computer	/kəmˈpjutɝ/
+appliances-011	digital camera	n	máy ảnh kĩ thuật số	digital-camera	/ˈdɪdʒətəl ˈkæmərə/
+appliances-012	dining table	n	bàn ăn	dining-table	/ˈdaɪnɪŋ ˈteɪbəl/
+appliances-013	dishwasher	n	máy rửa chén bát	dishwasher	/ˈdɪʃˌwɑʃɝ/
+appliances-014	electric	adj	có điện, thuộc về điện	electric-plug	/ɪˈlɛktrɪk/
+appliances-015	electric cooker	n	bếp điện	electric-cooker	/ɪˈlɛktrɪk ˈkʊkər/
+appliances-016	electric drill	n	máy khoan điện	electric-drill	/ɪˈlɛktrɪk drɪl/
+appliances-017	electric fan	n	quạt điện	electric-fan	/ɪˈlɛktrɪk fæn/
+appliances-018	electricity	n	điện, điện lực	electricity	/ɪˌlɛkˈtrɪsəti/
+appliances-019	freezer	n	tủ đông	freezer	/ˈfrizɝ/
+appliances-020	fridge/refrigerator	n	tủ lạnh	refrigerator	/ˈfrɪdʒ/, /rəˈfrɪdʒɝˌeɪtɝ/
+appliances-021	gas cooker	n	bếp ga	gas-stove	/ˈɡæs ˈkʊkər/
+appliances-022	gas stove	n	bếp ga	gas-stove	/ˈɡæs stoʊv/
+appliances-023	hairdryer	n	máy sấy tóc	hairdryer	/ˈhɛr ˌdraɪər/
+appliances-024	heater	n	lò sưởi	heater	/ˈhitɝ/
+appliances-025	heating	n	hệ thống sưởi	heating	/ˈhitɪŋ/
+appliances-026	icebox	n	thùng lạnh, tủ làm lạnh	icebox	/ˈaɪsˌbɑks/
+appliances-027	iron	n	bàn ủi	iron	/ˈaɪɝn/
+appliances-028	kettle	n	ấm đun nước	kettle	/ˈkɛtəl/
+appliances-029	lamp	n	đèn	lamp	/ˈlæmp/
+appliances-030	laptop	n	máy tính xách tay	laptop	/ˈlæpˌtɑp/
+appliances-031	light bulb	n	đèn dây tóc	light-bulb	/ˈlaɪt bəlb/
+appliances-032	light	n	bóng đèn dài (trên tường hoặc trần nhà)	fluorescent-light	/ˈlaɪt/
+appliances-033	microwave	n	lò vi sóng	microwave	/ˈmaɪkrəˌweɪv/
+appliances-034	mixer	n	máy trộn	mixer	/ˈmɪksɝ/
+appliances-035	mobile	n	điện thoại di động	mobile-phone	/ˈmoʊbəl/
+appliances-036	MP3 player	n	máy nghe nhạc	mp3-player	/ˌɛm pi ˈθri ˈpleɪər/
+appliances-037	oven	n	lò nướng	oven	/ˈəvən/
+appliances-038	PC	n	máy tính cá nhân	desktop-computer	/ˌpiˈsi/
+appliances-039	pressure cooker	n	nồi áp suất	pressure-cooker	/ˈprɛʃər ˈkʊkər/
+appliances-040	radio	n	ra-đi-ô	radio	/ˈreɪdiˌoʊ/
+appliances-041	recorder	n	máy ghi âm	voice-recorder	/riˈkɔrdɝ/
+appliances-042	scale	n	cái cân	scale	/ˈskeɪl/
+appliances-043	sewing machine	n	máy may	sewing-machine	/ˈsoʊɪŋ məˈʃin/
+appliances-044	stove	n	bếp lò, lò sưởi	wood-stove	/ˈstoʊv/
+appliances-045	telephone	n	điện thoại	telephone	/ˈtɛləˌfoʊn/
+appliances-046	television/TV	n	ti vi	television	/ˈtɛləˌvɪʒən/, /ˌtiˈvi/
+appliances-047	toaster	n	máy nướng bánh mì	toaster	/ˈtoʊstɝ/
+appliances-048	torch/flashlight	n	đèn pin	flashlight	/ˈtɔrtʃ/, /ˈflæʃˌlaɪt/
+appliances-049	vacuum cleaner	n	máy hút bụi	vacuum-cleaner	/ˈvækjum ˈklinər/
+appliances-050	video recorder	n	máy quay phim	camcorder	/ˈvɪdioʊ rɪˈkɔrdər/
+appliances-051	washing machine	n	máy giặt	washing-machine	/ˈwɑʃɪŋ məˈʃin/

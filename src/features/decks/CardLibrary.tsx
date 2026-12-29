@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Bookmark, Check, CircleDashed, Ellipsis, Play, Plus, RotateCcw, Search } from 'lucide-react';
+import { ArrowLeft, Bookmark, BookOpenCheck, Check, CircleDashed, Ellipsis, Play, Plus, RotateCcw, Search } from 'lucide-react';
 import { navigate, useWorkspace } from '../../app/workspace';
 import { getDeckName, type Deck } from '../../shared/model';
 import { BookmarkButton } from '../../shared/BookmarkButton';
-import { startSession } from '../study/progress';
+import { getCardStatus, startSession } from '../study/progress';
 import './library.css';
 
 const PAGE_SIZE = 30;
-const filters = ['all', 'new', 'review', 'known'];
-const statusIcons = { new: CircleDashed, known: Check, review: RotateCcw };
+const filters = ['all', 'new', 'learned', 'known', 'review'];
+const statusIcons = { new: CircleDashed, learned: BookOpenCheck, known: Check };
 
 export function CardLibrary({ deck, isSaved }: { deck?: Deck; isSaved: boolean }) {
   const { t, i18n } = useTranslation();
@@ -21,10 +21,15 @@ export function CardLibrary({ deck, isSaved }: { deck?: Deck; isSaved: boolean }
   const saved = new Set(library.starredCardIds);
   const entries = (deck ? [deck] : decks).flatMap(owner => owner.cards
     .filter(card => !isSaved || saved.has(card.id))
-    .map(card => ({ card, owner, grade: library.progressByCardId[card.id] ?? 'new' as const })));
+    .map(card => {
+      const progress = library.progressByCardId[card.id];
+      return { card, owner, status: getCardStatus(progress), shouldReview: progress?.shouldReview };
+    }));
   const searchTerm = query.trim().toLowerCase();
-  const matches = entries.filter(({ grade, card }) => (filter === 'all' || filter === grade)
-    && `${card.word} ${card.meaningVi}`.toLowerCase().includes(searchTerm));
+  const matches = entries.filter(({ status, shouldReview, card }) => {
+    const isMatch = filter === 'review' ? shouldReview : filter === 'all' || filter === status;
+    return isMatch && `${card.word} ${card.meaningVi}`.toLowerCase().includes(searchTerm);
+  });
   const isFullDeck = deck && !isSaved && matches.length === deck.cards.length;
   const isReview = filter === 'review';
   function handleStudy() {
@@ -68,13 +73,16 @@ export function CardLibrary({ deck, isSaved }: { deck?: Deck; isSaved: boolean }
       </div>
       <p className="result-count" role="status">{t('common.cards', { count: matches.length })}</p>
       {matches.length ? <ul className="word-list">
-        {matches.slice(0, visibleCount).map(({ card, owner, grade }) => {
-          const StatusIcon = statusIcons[grade];
+        {matches.slice(0, visibleCount).map(({ card, owner, status, shouldReview }) => {
+          const StatusIcon = statusIcons[status];
           return <li key={card.id}>
             <button className="word" onClick={() => open({ type: 'cardMenu', deck: owner, card })}>
               <strong lang="en">{card.word}</strong><span lang="vi">{card.meaningVi}</span>
             </button>
-            <span className={'badge ' + grade}><StatusIcon size={15} />{t(`common.${grade}`)}</span>
+            <div className="card-badges">
+              <span className={'badge ' + status}><StatusIcon size={15} />{t(`common.${status}`)}</span>
+              {shouldReview && <span className="badge review"><RotateCcw size={15} />{t('common.review')}</span>}
+            </div>
             <BookmarkButton cardId={card.id} />
             <button className="icon" aria-label={t('common.options', { name: card.word })}
               onClick={() => open({ type: 'cardMenu', deck: owner, card })}><Ellipsis /></button>
