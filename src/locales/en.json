@@ -120,6 +120,8 @@
     "next": "Next",
     "prompt": "Type the English word",
     "photoAlt": "Picture for guessing the English word",
+    "hint": "Hint",
+    "hideKeyboard": "Hide keyboard",
     "showIpaHint": "Show IPA hint",
     "hideIpaHint": "Hide IPA hint",
     "check": "Check",

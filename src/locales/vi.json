@@ -116,6 +116,8 @@
     "next": "Tiếp theo",
     "prompt": "Nhập từ tiếng Anh",
     "photoAlt": "Ảnh để đoán từ tiếng Anh",
+    "hint": "Gợi ý",
+    "hideKeyboard": "Ẩn bàn phím",
     "showIpaHint": "Gợi ý bằng phiên âm",
     "hideIpaHint": "Ẩn phiên âm",
     "check": "Kiểm tra",
