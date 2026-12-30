@@ -8,6 +8,7 @@ import type { Card, StudySession } from '../../shared/model';
 import { BookmarkButton } from '../../shared/BookmarkButton';
 import { PhotoView, photosById } from '../../shared/PhotoView';
 import { PhotoCredit } from '../../shared/PhotoCredit';
+import { audioByKey } from '../decks/catalog';
 import { checkAnswer } from './answer';
 import { advanceCard, getCardStatus, MASTERED_CORRECT_COUNT, recordResult } from './progress';
 import { checkSpeechAnswer, cleanSpeechTranscript } from './speech';
@@ -15,6 +16,7 @@ import type { SpeechErrorCode } from './speech-recognition';
 import type { StudyMode } from './study-mode';
 import { useSpeechRecognition } from './use-speech-recognition';
 import { watchStudyViewport } from './study-viewport';
+import { WordAudioButton } from './WordAudioButton';
 
 const SPEECH_ERROR_KEYS: Record<SpeechErrorCode, string> = {
   unsupported: 'study.speechUnsupported',
@@ -47,6 +49,7 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
   const nextButton = useRef<HTMLButtonElement>(null);
   const progress = library.progressByCardId[card.id];
   const photo = photosById.get(card.imageId);
+  const audioUrl = card.audioId ? audioByKey.get(card.audioId) : undefined;
   const isCorrect = outcome === 'correct';
   const isSpeakMode = studyMode === 'speak';
   const hintLabel = t(hasHint ? 'study.hideIpaHint' : 'study.showIpaHint');
@@ -172,6 +175,7 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
           onClick={() => setHint(!hasHint)}>
           {hasHint ? <EyeOff /> : <Lightbulb />}<span>{t('study.hint')}</span>
         </button>}
+        <WordAudioButton word={card.word} audioUrl={audioUrl} resetKey={card.id} />
         {hasHint && <span className="ipa" id="ipa-hint" lang="en">{card.ipa}</span>}
         <div className="speak-messages">
           <p className="speak-status" id="speak-status" role="status" aria-live="polite"
@@ -187,6 +191,8 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
           onMouseDown={handleActionPress} onClick={() => setHint(!hasHint)}>
           {hasHint ? <EyeOff /> : <Lightbulb />}<span>{t('study.hint')}</span>
         </button>}
+        <WordAudioButton word={card.word} audioUrl={audioUrl} resetKey={card.id}
+          className="soft audio" />
         <button type="button" className="icon hide-keyboard" aria-label={t('study.hideKeyboard')}
           onMouseDown={handleActionPress} onClick={() => input.current?.blur()}><KeyboardOff /></button>
         {hasHint && <span className="ipa" id="ipa-hint" lang="en">{card.ipa}</span>}
@@ -202,7 +208,11 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
           {isCorrect ? <Check size={17} /> : <RefreshCw size={16} />}
           {isCorrect ? t('study.correct', { status: t(`common.${getCardStatus(progress)}`) }) : t('study.skipped')}
         </p>
-        <h2 lang="en">{card.word}</h2>
+        <div className="answer-word">
+          <h2 lang="en">{card.word}</h2>
+          <WordAudioButton word={card.word} audioUrl={audioUrl} resetKey={card.id}
+            className="soft audio audio-answer" />
+        </div>
         {card.ipa && <p className="ipa" lang="en">{card.ipa}</p>}
         <h3 lang="vi">{card.meaningVi}</h3>
         {card.example && <p lang="en">{card.example}</p>}

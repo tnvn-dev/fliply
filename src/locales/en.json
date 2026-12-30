@@ -147,7 +147,11 @@
     "speechPreparing": "Preparing on-device speech recognition…",
     "speechNetwork": "Cannot reach the speech recognition service. Check your connection or choose Type.",
     "speechNetworkLocal": "Cannot reach the speech service. Tap the mic again to use on-device recognition, or choose Type.",
-    "speechFailed": "Could not recognize your speech. Try again!"
+    "speechFailed": "Could not recognize your speech. Try again!",
+    "audioPlay": "Hear pronunciation of “{{word}}”",
+    "audioStop": "Stop pronunciation of “{{word}}”",
+    "audioPlayLabel": "Hear pronunciation",
+    "audioStopLabel": "Playing…"
   },
   "editor": {
     "word": "English word or phrase",

@@ -46,6 +46,18 @@ Giúp người học tự ôn từ vựng tiếng Anh qua các phiên học ng�
 - Chỉ lưu một bản WebP đã cắt và nén cho mỗi ảnh trong website. Thử khung 4:3, tối đa 640 × 480 px, mục tiêu 20–40 kB/ảnh. Kiểm tra độ rõ trên điện thoại trước khi giảm chất lượng. Không đưa ảnh gốc, chuỗi Base64 hoặc bản sao ảnh vào dữ liệu tiến độ.
 - Không tải cả kho ảnh khi mở trang. Chỉ tải ảnh khi cần hiển thị, tận dụng bộ nhớ đệm HTTP của trình duyệt và dành sẵn chỗ cho ảnh để nút không bị xê dịch. Nếu ảnh lỗi, vẫn cho phép lật thẻ và đánh giá.
 
+### Phát âm từ vựng (audio mẫu)
+
+- Thêm nút nghe phát âm trên thẻ đang học, ở **cả hai chế độ Nhập và Nói**. Nút này là **gợi ý**: chỉ phát âm, không lật thẻ, không hiện nghĩa tiếng Việt và không ghi kết quả hay đổi trạng thái thẻ. Người học dùng nó để nghe mẫu rồi tự nhập hoặc nói để hoàn thành — đặc biệt khi nhớ từ nhưng chưa phát âm đúng.
+- **Vị trí:** đặt trong vùng thao tác của mặt trước, cạnh nút gợi ý IPA (cùng vùng `.flash-tools` / cụm gợi ý của mode hiện tại), để người học bấm mà không cần lật thẻ. Vùng chạm tối thiểu 44 × 44 CSS px và có `aria-label` dịch theo i18n.
+- **Nguồn âm thanh:** ưu tiên file âm thanh thật của từ, lấy từ nguồn uy tín. Ưu tiên **Oxford Learner's Dictionaries** (âm đọc US/UK phát sẵn); nếu điều khoản hoặc kỹ thuật không cho tải được, dùng nguồn tương đương (ví dụ Forvo, Wikimedia Commons, hoặc âm thanh người bản xứ phát hành cho phép dùng). Không hotlink trực tiếp vào site bên thứ ba — phải tải hoặc có quyền dùng rồi lưu về.
+- **Bản quyền & lưu trữ:** áp dụng nguyên tắc giống ảnh — mỗi âm thanh là một file nhỏ trong `public/audio/` (hoặc thư mục tương đương), ghi nguồn, tác giả, giấy phép trong `data/` (ví dụ thêm `data/audio.tsv` hoặc mở rộng `images.tsv`), chỉ hiển thị credit khi cần. Không dùng chuỗi Base64 hay nhúng audio vào code. Một từ có thể dùng chung một âm thanh; không nhân bản file khi đổi ngôn ngữ giao diện.
+- **Định dạng & dung lượng:** dùng định dạng nén nhẹ cho web (`.mp3` hoặc `.ogg`/`opus`), mục tiêu khoảng **10–30 kB cho mỗi âm thanh** (chỉ đọc một từ, không phải bài nói). Không tải cả kho audio khi mở trang — chỉ tải khi người học bấm nghe, tận dụng HTTP cache, và **không tự phát**.
+- **Phương án dự phòng:** với từ chưa có file audio, có thể dùng Web Speech API `speechSynthesis` của trình duyệt làm phương án tạm để không để nút bị hỏng — nhưng ưu tiên file audio thật vì chất giọng ổn định hơn. Nếu cả hai đều không khả dụng, ẩn nút hoặc hiện trạng thái “chưa có âm thanh” thay vì để lỗi.
+- **Hành vi:** bấm một lần là phát hết âm thanh (hoặc dừng nếu đang phát). Dùng icon loa phù hợp, có trạng thái “đang phát” cho cả nhìn thấy và trình đọc màn hình. Tôn trọng `prefers-reduced-motion`, không lặp vô hạn, và vẫn phát được khi trình duyệt chặn autoplay vì chỉ chạy sau một cử chỉ người dùng.
+- **i18n:** dịch toàn bộ nhãn nút, `aria-label`, trạng thái “Đang phát / Playing” và thông báo thiếu âm thanh theo ngôn ngữ giao diện; phát âm từ tiếng Anh thì dùng `lang="en"` và giữ nguyên nội dung học.
+- **Không ảnh hưởng học:** nút chỉ để nghe; không tự đánh giá, không thay kết quả Nhập/Nói, không đổi thẻ đang xem. Khi đổi ngôn ngữ giao diện, không tải lại audio đang phát hay làm mất thẻ.
+
 ### Ưu tiên điện thoại
 
 - Thiết kế cho màn hình nhỏ trước, sau đó điều chỉnh cho máy tính bảng và máy tính. Hỗ trợ Safari trên iPhone và Chrome trên Android, cả chiều dọc và chiều ngang.
@@ -85,7 +97,7 @@ Ví dụ cách chọn ảnh cho hai thẻ dễ nhầm trong bộ **Nơi chốn v
 - Khi tạo hoặc sửa thẻ, cho phép chọn ảnh có sẵn hoặc thêm ảnh từ thiết bị. Với ảnh mới, thu nhỏ và nén ngay trên thiết bị, cho xem trước và chỉ lưu bản đã nén. Không xóa ảnh đang được thẻ khác sử dụng.
 - Mỗi thẻ cần có từ tiếng Anh, nghĩa tiếng Việt và ảnh minh họa. Câu ví dụ và bản dịch là tùy chọn. Không chấp nhận nội dung bắt buộc chỉ gồm khoảng trắng.
 - Lưu bộ thẻ và kết quả đánh giá gần nhất của từng thẻ. Thẻ mới có trạng thái **Chưa học**. Khi ôn lại, kết quả mới thay thế kết quả cũ, không tính trùng.
-- Chưa triển khai tài khoản, đồng bộ nhiều thiết bị, phát âm hay lịch ôn tự động. Chỉ bổ sung khi người dùng yêu cầu.
+- Chưa triển khai tài khoản, đồng bộ nhiều thiết bị, lịch ôn tự động. **Phát âm từ vựng (audio mẫu) đã được duyệt** — xem mục “Phát âm từ vựng (audio mẫu)” ở trên. Chỉ bổ sung phần còn lại khi người dùng yêu cầu.
 
 ## Hướng dẫn triển khai sau khi được duyệt
 
@@ -109,3 +121,4 @@ Ví dụ cách chọn ảnh cho hai thẻ dễ nhầm trong bộ **Nơi chốn v
 - [ ] Tải lại trang trong cùng trình duyệt: thẻ đã tạo và kết quả vẫn còn, các bộ có sẵn không bị nhân đôi.
 - [ ] Hủy thao tác xóa không làm mất dữ liệu. Xóa thẻ cuối cùng đưa bộ về trạng thái trống.
 - [ ] Khi báo cáo, nêu cách chạy, thiết bị và trình duyệt đã kiểm tra, phân biệt kiểm tra trên máy thật với mô phỏng và ghi rõ những mục chưa kiểm tra được.
+- [ ] Kiểm tra nút nghe phát âm trên cả hai chế độ Nhập và Nói: bấm là phát âm, không lật thẻ, không đổi kết quả; vùng chạm ≥ 44 px; đổi ngôn ngữ không phát lại; trường hợp thiếu file audio và trình duyệt chặn phát đều vẫn cho học tiếp; đo dung lượng audio thực tế và báo số file, tổng kích thước.

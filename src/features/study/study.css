@@ -49,6 +49,26 @@ main.shell.page-study:has(.study) {
 .guess input[aria-invalid=true] { outline-color: var(--danger); }
 .guess .hint { padding: 6px 10px; gap: 5px; font-size: .85rem; }
 .guess .hint[aria-expanded=true] { background: #ded8ff; }
+.guess .audio { padding: 6px 10px; gap: 5px; font-size: .85rem; min-height: 44px; }
+.guess .audio[data-playing=true] { background: #ded8ff; color: var(--accent); }
+.guess .audio svg { width: 16px; height: 16px; }
+/* Icon-only audio button on narrow screens keeps the guess row on one line. */
+@media (max-width: 480px) {
+  .guess .audio span { display: none; }
+  .guess .audio { padding: 6px 8px; }
+}
+/* Short landscape phones: hide the audio label to save vertical space. */
+@media (max-height: 400px) {
+  .guess .audio span, .answer .audio-answer span { display: none; }
+  .guess .audio, .answer .audio-answer { padding: 4px 8px; }
+  .answer .audio-answer { min-height: 40px; }
+  .guess .hint { padding: 4px 8px; font-size: .8rem; }
+}
+.answer-word { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+.answer-word h2 { margin: 0; min-width: 0; }
+.answer .audio-answer { margin: 0; padding: 6px 10px; gap: 5px; font-size: .85rem; min-height: 44px; flex: none; }
+.answer .audio-answer svg { width: 16px; height: 16px; }
+.answer .audio-answer[data-playing=true] { background: #ded8ff; color: var(--accent); }
 .guess .hide-keyboard { display: none; }
 .ipa { font-family: system-ui, sans-serif; font-size: 1.1rem; line-height: 1.4; }
 .guess .ipa, .guess [role=alert] { flex-basis: 100%; min-width: 0; padding: 0; }

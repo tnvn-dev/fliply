@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { catalog, parseTsv, photos } from './catalog';
+import { audioKey, catalog, parseTsv, photos } from './catalog';
 
 it('preserves TSV quoting, accents and punctuation across BOM and CRLF input', () => {
   expect(parseTsv('\uFEFFword\tmeaning_vi\r\n"a ""quote"""\t"chữ, lời"\r\n'))
@@ -41,4 +41,24 @@ it('has a non-empty IPA hint for every bundled card, including alternate pronunc
   for (const card of catalog.flatMap(deck => deck.cards)) {
     expect(card.ipa, card.id).toMatch(/^\/[^/]+\/(?:, \/[^/]+\/)*$/u);
   }
+});
+
+describe('audioKey', () => {
+  it('lowercases and hyphenates the first spelling before any slash', () => {
+    expect(audioKey('Air Conditioner')).toBe('air-conditioner');
+    expect(audioKey('fridge/refrigerator')).toBe('fridge');
+    expect(audioKey('TV/television')).toBe('tv');
+  });
+
+  it('drops apostrophes and collapses whitespace', () => {
+    expect(audioKey("father's watch")).toBe('fathers-watch');
+    expect(audioKey('  gas   stove  ')).toBe('gas-stove');
+    expect(audioKey('mother-in-law')).toBe('mother-in-law');
+  });
+
+  it('gives every bundled card a stable audioId matching the normalized word', () => {
+    for (const card of catalog.flatMap(deck => deck.cards)) {
+      expect(card.audioId, card.id).toBe(audioKey(card.word));
+    }
+  });
 });

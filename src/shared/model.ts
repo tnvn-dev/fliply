@@ -7,6 +7,8 @@ export interface Card {
   ipa?: string;
   example?: string;
   translation?: string;
+  // Key into data/audio.tsv; when a bundled clip exists it is played instead of TTS.
+  audioId?: string;
 }
 
 export interface Deck {

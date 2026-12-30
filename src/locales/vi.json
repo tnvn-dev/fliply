@@ -143,7 +143,11 @@
     "speechPreparing": "Đang chuẩn bị nhận dạng giọng nói trên thiết bị…",
     "speechNetwork": "Không kết nối được dịch vụ nhận dạng giọng nói. Kiểm tra mạng hoặc chọn Nhập.",
     "speechNetworkLocal": "Không kết nối được dịch vụ nhận dạng. Nhấn micrô lần nữa để nhận dạng trên thiết bị hoặc chọn Nhập.",
-    "speechFailed": "Không nhận dạng được giọng nói. Thử lại nhé!"
+    "speechFailed": "Không nhận dạng được giọng nói. Thử lại nhé!",
+    "audioPlay": "Nghe phát âm “{{word}}”",
+    "audioStop": "Dừng phát âm “{{word}}”",
+    "audioPlayLabel": "Nghe phát âm",
+    "audioStopLabel": "Đang phát…"
   },
   "editor": {
     "word": "Từ hoặc cụm từ tiếng Anh",

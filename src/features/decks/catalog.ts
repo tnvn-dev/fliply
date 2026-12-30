@@ -35,8 +35,19 @@ export const catalog: Deck[] = getRows('topics.tsv').map(topic => ({
     id: row.id, word: row.word, ipa: row.ipa, meaningVi: row.meaning_vi,
     partOfSpeech: row.part_of_speech, imageId: row.image_id,
     example: row.example, translation: row.translation,
+    audioId: audioKey(row.word),
   })),
 }));
+
+// Normalize a card's English text into the key used by data/audio.tsv: the first
+// spelling before any '/', lowercased, spaces to hyphens, apostrophes dropped.
+export function audioKey(word: string) {
+  return word.split('/')[0].trim().toLowerCase().replace(/['’]/g, '').replace(/\s+/g, '-');
+}
+
+// word_key -> bundled clip path. Empty until audio.tsv has rows.
+const audioFiles = new Map(getRows('audio.tsv').map(row => [row.word_key, row.file]));
+export const audioByKey = new Map([...audioFiles].map(([key, file]) => [key, import.meta.env.BASE_URL + file]));
 
 function getLink(url: string) {
   return /^https?:\/\//i.test(url) ? url : undefined;
