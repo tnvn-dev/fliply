@@ -4,9 +4,6 @@
 .header-inner .brand { color: var(--accent-strong); font-weight: 800; font-size: 1.42rem; gap: 5px; letter-spacing: -.055em; }
 .brand img { height: auto; width: 32px; }
 .tools { gap: 3px; }
-.tools .streak { position: relative; color: var(--streak); gap: 4px; padding-inline: 9px; font-size: .78rem; border-radius: 22px; isolation: isolate; }
-.tools .streak::before { content: ''; background: var(--streak-bg); border-radius: inherit; position: absolute; inset: 5px 0; z-index: -1; }
-.streak svg { color: var(--streak-icon); }
 .header-inner .language, .settings .language { position: relative; gap: 5px; padding-inline: 6px; font-size: .84rem; }
 .language select { cursor: pointer; position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
 nav { z-index: 5; position: fixed; inset: auto 0 0; background: var(--paper); box-shadow: var(--nav-shadow);
@@ -16,15 +13,11 @@ nav { z-index: 5; position: fixed; inset: auto 0 0; background: var(--paper); bo
 @media (max-width: 859px) { nav.in-study { display: none; } }
 @media (max-width: 360px) {
   .tools { gap: 0; }
-  .tools .streak { font-size: .72rem; padding-inline: 7px; }
-  .tools .streak svg { width: 16px; }
   .tools .language > svg:first-child { display: none; }
 }
 @media (min-width: 600px) {
   .header-inner { min-height: 76px; }
   .tools { gap: 12px; }
-  .tools .streak { padding-inline: 14px; font-size: .88rem; gap: 7px; }
-  .tools .streak::before { inset-block: 3px; }
   .header-inner .brand { font-size: 1.75rem; gap: 8px; }
   .brand img { width: 40px; }
 }

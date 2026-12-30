@@ -42,10 +42,6 @@
   --warn-soft-bg: #fff1d9;
   --neutral-badge: #53536b;
   --neutral-badge-bg: #f1f2f8;
-  /* Streak pill */
-  --streak: #a04512;
-  --streak-bg: #fff2df;
-  --streak-icon: #f8802a;
   --nav-shadow: 0 -2px 15px #332f5108;
   /* Home hero card */
   --hero-bg: linear-gradient(107deg, #ebe8ff 5%, #e6e1ff 62%, #dcd6ff);
@@ -122,9 +118,6 @@
   --warn-soft-bg: #3a2c14;
   --neutral-badge: #d5d9ec;
   --neutral-badge-bg: #232a47;
-  --streak: #f5b96e;
-  --streak-bg: #3a2c14;
-  --streak-icon: #f5b96e;
   --nav-shadow: 0 -2px 15px #00000040;
   /* Home hero card */
   --hero-bg: linear-gradient(107deg, #1a2350 0%, #161d42 55%, #10173a 100%);
