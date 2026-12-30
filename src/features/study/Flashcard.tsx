@@ -12,6 +12,7 @@ import { audioByKey } from '../decks/catalog';
 import { checkAnswer } from './answer';
 import { advanceCard, getCardStatus, MASTERED_CORRECT_COUNT, recordResult } from './progress';
 import { checkSpeechAnswer, cleanSpeechTranscript } from './speech';
+import { playFeedback } from './feedback';
 import type { SpeechErrorCode } from './speech-recognition';
 import type { StudyMode } from './study-mode';
 import { useSpeechRecognition } from './use-speech-recognition';
@@ -62,6 +63,7 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
     isEnabled: !outcome && isSpeakMode,
     resetKey: card.id,
   });
+  const [isSmallScreen, setSmallScreen] = useState(false);
 
   const speechErrorKey = !isSupported ? 'study.speechUnsupported'
     : recognitionError === 'network' ? (canUseOnDeviceFallback ? 'study.speechNetworkLocal' : 'study.speechNetwork')
@@ -75,6 +77,14 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
     : speechErrorKey ? ''
     : t('study.speakPrompt');
   const micLabel = t(isListening ? 'study.speakStop' : 'study.speakStart');
+
+  useLayoutEffect(() => {
+    const media = window.matchMedia('(max-width: 640px), (max-height: 480px)');
+    setSmallScreen(media.matches);
+    const sync = () => setSmallScreen(media.matches);
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -104,9 +114,11 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
     const result = checkAnswer(card.word, input.current.value);
     if (result !== 'correct') {
       setError(result);
+      playFeedback('incorrect');
       input.current.focus({ preventScroll: true });
       return;
     }
+    playFeedback('correct');
     update(previous => recordResult(previous, card.id, result));
   }
 
@@ -117,12 +129,14 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
     if (result === 'correct') {
       setHeardText(heard);
       setSpeakError(undefined);
+      playFeedback('correct');
       update(previous => recordResult(previous, card.id, 'correct'));
       return;
     }
     if (result === 'incorrect') {
       setHeardText(heard);
       setSpeakError('incorrect');
+      playFeedback('incorrect');
       return;
     }
     setHeardText('');
@@ -164,12 +178,12 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
         <BookmarkButton cardId={card.id} />
       </div>
       {!outcome && (isSpeakMode ? <div className="guess speak">
-        <button ref={micButton} type="button" className="mic" data-listening={isListening}
+        {!isSmallScreen && <button ref={micButton} type="button" className="mic" data-listening={isListening}
           aria-label={micLabel} title={micLabel}
           aria-describedby={statusText ? 'speak-status' : undefined}
           disabled={isSaving || !isSupported} onClick={handleMicPress}>
           {isListening ? <Square /> : <Mic />}
-        </button>
+        </button>}
         {card.ipa && <button type="button" className="soft hint" aria-expanded={hasHint} title={hintLabel}
           aria-label={hintLabel} aria-describedby={hasHint ? 'ipa-hint' : undefined}
           onClick={() => setHint(!hasHint)}>
@@ -226,6 +240,10 @@ export function Flashcard({ card, outcome, studyMode, onAnswerStart, onNext }: P
             disabled={isSaving} aria-describedby="flip-help"><RefreshCw />{t('study.flip')}</button>
           {!isSpeakMode && <button className="primary" type="submit" form="guess" disabled={isSaving} onMouseDown={handleActionPress}>
             <Check />{t('study.check')}
+          </button>}
+          {isSpeakMode && isSmallScreen && <button type="button" className="primary mic-action" data-listening={isListening}
+            disabled={isSaving || !isSupported} onClick={handleMicPress}>
+            {isListening ? <Square /> : <Mic />}{t(isListening ? 'study.speakStop' : 'study.speakStart')}
           </button>}
         </>}
       </div>

@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Images, Moon, Sun, Target } from 'lucide-react';
+import { Images, Moon, Sun, Target, Volume2, VolumeX } from 'lucide-react';
 import { LanguagePicker } from './Header';
+import { readSound, saveSound, type SoundSetting } from './sound';
 import { applyTheme, readTheme, saveTheme, type Theme } from './theme';
 import { useWorkspace, type Panel } from './workspace';
 import { Modal } from '../shared/Modal';
@@ -21,6 +22,7 @@ export function Panels({ panel, onBegin }: Props) {
       <div className="stack settings">
         <div className="row"><strong>{t('nav.language')}</strong><LanguagePicker isFull /></div>
         <ThemePicker />
+        <SoundPicker />
         <button className="outline" onClick={() => open({ type: 'goal' })}>
           <Target />{t('home.goal')} · {t('common.cards', { count: library.goal })}
         </button>
@@ -61,6 +63,28 @@ function ThemePicker() {
       const Icon = themeIcons[value];
       return <button type="button" role="radio" aria-checked={theme === value} key={value}
         className="theme-option" onClick={() => { setTheme(value); saveTheme(value); applyTheme(value); }}>
+        <span className="theme-swatch" aria-hidden="true"><Icon size={20} /></span>
+        <span><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
+      </button>;
+    })}
+  </div>;
+}
+
+const soundIcons: Record<SoundSetting, typeof Volume2> = { on: Volume2, off: VolumeX };
+
+function SoundPicker() {
+  const { t } = useTranslation();
+  const [sound, setSound] = useState<SoundSetting>(readSound);
+  const options: { value: SoundSetting; labelKey: string; hintKey: string }[] = [
+    { value: 'on', labelKey: 'common.soundOn', hintKey: 'common.soundOnHint' },
+    { value: 'off', labelKey: 'common.soundOff', hintKey: 'common.soundOffHint' },
+  ];
+  return <div className="theme-options" role="radiogroup" aria-label={t('common.sound')}>
+    <strong>{t('common.sound')}</strong>
+    {options.map(({ value, labelKey, hintKey }) => {
+      const Icon = soundIcons[value];
+      return <button type="button" role="radio" aria-checked={sound === value} key={value}
+        className="theme-option" onClick={() => { setSound(value); saveSound(value); }}>
         <span className="theme-swatch" aria-hidden="true"><Icon size={20} /></span>
         <span><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
       </button>;

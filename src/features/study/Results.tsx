@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BookOpenCheck, Check, RefreshCw, RotateCcw, Trophy } from 'lucide-react';
 import type { Deck, StudySession } from '../../shared/model';
 import { useWorkspace } from '../../app/workspace';
 import { getSessionResults, MASTERED_CORRECT_COUNT, startSession } from './progress';
+import { playFeedback } from './feedback';
 
 export function Results({ session, deck }: { session: StudySession; deck?: Deck }) {
   const { t } = useTranslation();
@@ -11,6 +13,7 @@ export function Results({ session, deck }: { session: StudySession; deck?: Deck 
   const studied = session.cardIds.map(id => byId.get(id)!);
   const { correctCount, learnedCount, knownCount, skippedCards } = getSessionResults(studied, library.progressByCardId);
   const hasSkipped = skippedCards.length > 0;
+  useEffect(() => { playFeedback('complete'); }, []);
   return <section className="results stack">
     <div className="trophy"><Trophy size={38} /></div>
     <h1>{t('study.end')}</h1>

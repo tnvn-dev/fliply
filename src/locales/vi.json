@@ -59,6 +59,11 @@
     "themeLightHint": "Nền sáng, dễ đọc ban ngày",
     "themeDark": "Tối",
     "themeDarkHint": "Nền tối dịu mắt, tiết kiệm pin",
+    "sound": "Âm thanh",
+    "soundOn": "Bật",
+    "soundOnHint": "Chuông nhẹ khi đúng, sai và hoàn thành bài",
+    "soundOff": "Tắt",
+    "soundOffHint": "Im lặng hoàn toàn khi học",
     "saving": "Đang lưu…",
     "learned": "Đã học"
   },

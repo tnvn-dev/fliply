@@ -62,6 +62,11 @@
     "themeLightHint": "Bright background for daytime reading",
     "themeDark": "Dark",
     "themeDarkHint": "Easy on the eyes and battery",
+    "sound": "Sound",
+    "soundOn": "On",
+    "soundOnHint": "Soft chimes for correct, wrong and finished",
+    "soundOff": "Off",
+    "soundOffHint": "Stay silent while studying",
     "saving": "Saving…",
     "learned": "Learned"
   },
