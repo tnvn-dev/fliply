@@ -142,7 +142,7 @@
     "typeMode": "Nhập",
     "speakMode": "Nói",
     "speakPrompt": "Nhấn micrô rồi đọc to từ tiếng Anh. Giọng nói do trình duyệt xử lý, ứng dụng không lưu âm thanh.",
-    "speakStart": "Đọc to",
+    "speakStart": "Mic",
     "speakStop": "Dừng",
     "listening": "Đang nghe…",
     "speechHeard": "Mình nghe được: {{text}}",

@@ -146,7 +146,7 @@
     "typeMode": "Type",
     "speakMode": "Speak",
     "speakPrompt": "Tap the mic and say the English word out loud. Your browser processes your voice; the app does not store audio.",
-    "speakStart": "Say it",
+    "speakStart": "Mic",
     "speakStop": "Stop",
     "listening": "Listening…",
     "speechHeard": "Heard: {{text}}",
