@@ -181,3 +181,106 @@ export async function readSpeechMock(page: Page) {
     localAvailability: window.__speechMock.localAvailability,
   }));
 }
+
+export interface PronunciationMockOptions {
+  engine?: 'end' | 'error' | 'silent';
+  delayMs?: number;
+  voices?: Array<{ lang: string; name: string }>;
+}
+
+export interface SpokenWord {
+  text: string;
+  lang: string;
+  voice: string | null;
+  rate: number;
+  realUtterance: boolean;
+}
+
+export interface PronunciationMockState {
+  spoken: SpokenWord[];
+  cancels: number;
+  resumes: number;
+}
+
+declare global {
+  interface Window {
+    __pronunciationMock: PronunciationMockState;
+  }
+}
+
+const DEFAULT_PRONUNCIATION_VOICES = [
+  { lang: 'vi-VN', name: 'Linh' },
+  { lang: 'en-GB', name: 'Daniel' },
+  { lang: 'en-US', name: 'Samantha' },
+];
+
+// Installs a scriptable speechSynthesis on every navigation, before app modules run.
+// `engine: 'silent'` never fires `end`, like Safari/Chrome engines that hang.
+export async function mockSpeechSynthesis(page: Page, options: PronunciationMockOptions = {}) {
+  await page.addInitScript(({ engine, delayMs, voices }: {
+    engine: 'end' | 'error' | 'silent'; delayMs: number; voices: Array<{ lang: string; name: string }>;
+  }) => {
+    const state: PronunciationMockState = { spoken: [], cancels: 0, resumes: 0 };
+    window.__pronunciationMock = state;
+    let timer = 0;
+
+    class MockUtterance {
+      text: string;
+      lang = '';
+      voice: { lang: string; name: string } | null = null;
+      rate = 1;
+      onend: ((event?: unknown) => void) | null = null;
+      onerror: ((event: { error?: string }) => void) | null = null;
+      constructor(text = '') { this.text = text; }
+    }
+
+    const synthesis = {
+      getVoices: () => voices.map(voice => ({ ...voice })),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      speak(utterance: MockUtterance) {
+        state.spoken.push({
+          text: utterance.text,
+          lang: utterance.lang,
+          voice: utterance.voice?.name ?? null,
+          rate: utterance.rate,
+          realUtterance: utterance instanceof MockUtterance,
+        });
+        window.clearTimeout(timer);
+        if (engine === 'silent') return;
+        timer = window.setTimeout(() => {
+          if (engine === 'error') utterance.onerror?.({ error: 'synthesis-failed' });
+          else utterance.onend?.(new Event('end'));
+        }, delayMs);
+      },
+      cancel() {
+        state.cancels += 1;
+        window.clearTimeout(timer);
+        timer = 0;
+      },
+      resume() { state.resumes += 1; },
+    };
+
+    for (const [name, value] of [['speechSynthesis', synthesis], ['SpeechSynthesisUtterance', MockUtterance]] as const) {
+      try { Object.defineProperty(window, name, { configurable: true, writable: true, value }); }
+      catch { (window as unknown as Record<string, unknown>)[name] = value; }
+    }
+  }, {
+    engine: options.engine ?? 'end',
+    delayMs: options.delayMs ?? 0,
+    voices: options.voices ?? DEFAULT_PRONUNCIATION_VOICES,
+  });
+}
+
+export async function removeSpeechSynthesis(page: Page) {
+  await page.addInitScript(() => {
+    for (const name of ['speechSynthesis', 'SpeechSynthesisUtterance']) {
+      try { Object.defineProperty(window, name, { configurable: true, writable: true, value: undefined }); }
+      catch { (window as unknown as Record<string, unknown>)[name] = undefined; }
+    }
+  });
+}
+
+export async function readPronunciationMock(page: Page) {
+  return page.evaluate(() => window.__pronunciationMock);
+}

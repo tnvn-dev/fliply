@@ -1,6 +1,5 @@
 import {
-  createPronunciationUtterance, isSpeechSynthesisSupported, mapSpeechError,
-  PRONUNCIATION_RATE, selectEnglishVoice,
+  isSpeechSynthesisSupported, PRONUNCIATION_RATE, selectEnglishVoice,
   type SpeechVoiceLike,
 } from './pronunciation';
 
@@ -58,35 +57,9 @@ describe('selectEnglishVoice', () => {
   });
 });
 
-describe('createPronunciationUtterance', () => {
-  it('builds a slower English utterance carrying the chosen voice', () => {
-    const english = voice('en-US', 'Samantha');
-    const utterance = createPronunciationUtterance('air conditioner', english);
-    expect(utterance).toMatchObject({
-      text: 'air conditioner', lang: 'en-US', rate: PRONUNCIATION_RATE, voice: english,
-    });
-  });
-
-  it('defaults to en-US when no voice is available', () => {
-    const utterance = createPronunciationUtterance('fan');
-    expect(utterance.lang).toBe('en-US');
-    expect(utterance.rate).toBe(PRONUNCIATION_RATE);
-    expect(utterance.voice).toBeUndefined();
-  });
-});
-
-describe('mapSpeechError', () => {
-  it('maps every recognized failure to failed for now', () => {
-    expect(mapSpeechError('not-allowed')).toBe('failed');
-    expect(mapSpeechError('audio-capture')).toBe('failed');
-    expect(mapSpeechError('failed')).toBe('failed');
-  });
-
-  it('treats intentional stops and missing codes as non-errors', () => {
-    // 'interrupted'/'canceled' are how we stop playback; they still surface as
-    // 'failed' today but the hook clears the playing state on them itself.
-    expect(mapSpeechError(undefined)).toBe('failed');
-    expect(mapSpeechError('interrupted')).toBe('failed');
-    expect(mapSpeechError('canceled')).toBe('failed');
+describe('pronunciation rate', () => {
+  it('speaks slightly slower than normal for single words', () => {
+    expect(PRONUNCIATION_RATE).toBeLessThan(1);
+    expect(PRONUNCIATION_RATE).toBeGreaterThan(0.5);
   });
 });

@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  createPronunciationUtterance, getSpeechSynthesis, isSpeechSynthesisSupported,
+  getSpeechSynthesis, isSpeechSynthesisSupported, PRONUNCIATION_RATE,
   selectEnglishVoice, type SpeechVoiceLike,
 } from './pronunciation';
-
-export type PronunciationStatus = 'idle' | 'playing';
 
 export interface UsePronunciationOptions {
   // The English word/phrase to say. Playback is keyed to this so a card change stops audio.
@@ -29,6 +27,8 @@ export function usePronunciation(options: UsePronunciationOptions): UsePronuncia
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const voicesRef = useRef<SpeechVoiceLike[]>([]);
+  const speechIdRef = useRef(0);
+  const watchdogRef = useRef(0);
   const isSupported = !!audioUrl || isSpeechSynthesisSupported();
 
   // Load voices once; browsers populate the list asynchronously.
@@ -44,6 +44,9 @@ export function usePronunciation(options: UsePronunciationOptions): UsePronuncia
   }, []);
 
   const stop = useCallback(() => {
+    speechIdRef.current += 1;
+    window.clearTimeout(watchdogRef.current);
+    watchdogRef.current = 0;
     audioRef.current?.pause();
     audioRef.current = null;
     getSpeechSynthesis()?.cancel();
@@ -65,16 +68,34 @@ export function usePronunciation(options: UsePronunciationOptions): UsePronuncia
 
   const playSpeech = useCallback((word: string) => {
     const synthesis = getSpeechSynthesis();
-    if (!synthesis || !word.trim()) return;
+    if (!synthesis || !word.trim() || typeof SpeechSynthesisUtterance === 'undefined') return;
     synthesis.cancel();
-    const utterance = createPronunciationUtterance(
-      word, selectEnglishVoice(voicesRef.current) ?? synthesis.getVoices()[0] as unknown as SpeechVoiceLike | undefined,
-    );
-    const done = () => setIsPlaying(false);
+    const voice = selectEnglishVoice(voicesRef.current);
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = voice?.lang ?? 'en-US';
+    if (voice) utterance.voice = voice as unknown as SpeechSynthesisVoice;
+    utterance.rate = PRONUNCIATION_RATE;
+    const id = ++speechIdRef.current;
+    window.clearTimeout(watchdogRef.current);
+    const done = () => {
+      if (speechIdRef.current !== id) return;
+      window.clearTimeout(watchdogRef.current);
+      watchdogRef.current = 0;
+      setIsPlaying(false);
+    };
+    // Some engines (notably iOS Safari and Chrome after cancel) never fire `end`,
+    // so stop the playing state after a bounded time instead of hanging forever.
+    watchdogRef.current = window.setTimeout(done, Math.min(8_000, 2_000 + word.length * 250));
     utterance.onend = done;
     utterance.onerror = done;
     setIsPlaying(true);
-    synthesis.speak(utterance);
+    try {
+      synthesis.speak(utterance);
+      // Chrome pauses the queue on some platforms; resume keeps it running.
+      synthesis.resume?.();
+    } catch {
+      done();
+    }
   }, []);
 
   const toggle = useCallback(() => {

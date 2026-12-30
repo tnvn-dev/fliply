@@ -1,7 +1,5 @@
-// Pure helpers for English pronunciation playback. Kept free of React and the DOM
-// where possible so the voice-selection and error-mapping rules can be unit-tested.
-
-export type PronunciationError = 'unsupported' | 'failed';
+// Pure helpers for English pronunciation playback. Kept free of React so the
+// voice-selection rules can be unit-tested.
 
 // Prefer a clear US or GB voice; fall back to any English voice, then the default.
 const PREFERRED_LANGS = ['en-US', 'en-GB', 'en'];
@@ -14,21 +12,11 @@ export interface SpeechVoiceLike {
 
 export interface SpeechSynthesisLike {
   getVoices: () => SpeechVoiceLike[];
-  speak: (utterance: SpeechUtteranceLike) => void;
+  // Browsers require a real SpeechSynthesisUtterance instance; a plain object is ignored.
+  speak: (utterance: SpeechSynthesisUtterance) => void;
   cancel: () => void;
-}
-
-export interface SpeechUtteranceLike {
-  lang: string;
-  text: string;
-  rate?: number;
-  voice?: SpeechVoiceLike;
-  onend?: (() => void) | null;
-  onerror?: ((event: { error?: string }) => void) | null;
-}
-
-export interface PronunciationSynthesis extends SpeechSynthesisLike {
-  speak: (utterance: SpeechUtteranceLike) => void;
+  // Chrome can leave the queue paused; callers resume it after speaking.
+  resume?: () => void;
 }
 
 export function isSpeechSynthesisSupported(): boolean {
@@ -59,17 +47,3 @@ export function selectEnglishVoice(
 
 // A slightly slower rate keeps single words clear for learners.
 export const PRONUNCIATION_RATE = 0.9;
-
-export function createPronunciationUtterance(
-  text: string,
-  voice?: SpeechVoiceLike,
-  rate: number = PRONUNCIATION_RATE,
-): SpeechUtteranceLike {
-  return { text, lang: voice?.lang ?? 'en-US', rate, voice };
-}
-
-export function mapSpeechError(error: string | undefined): PronunciationError {
-  // 'interrupted'/'canceled' happen when we intentionally stop; treat them as no error.
-  if (!error || error === 'interrupted' || error === 'canceled') return 'failed';
-  return 'failed';
-}
