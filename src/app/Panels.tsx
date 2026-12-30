@@ -64,7 +64,7 @@ function ThemePicker() {
       return <button type="button" role="radio" aria-checked={theme === value} key={value}
         className="theme-option" onClick={() => { setTheme(value); saveTheme(value); applyTheme(value); }}>
         <span className="theme-swatch" aria-hidden="true"><Icon size={20} /></span>
-        <span><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
+        <span className="option-text"><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
       </button>;
     })}
   </div>;
@@ -86,7 +86,7 @@ function SoundPicker() {
       return <button type="button" role="radio" aria-checked={sound === value} key={value}
         className="theme-option" onClick={() => { setSound(value); saveSound(value); }}>
         <span className="theme-swatch" aria-hidden="true"><Icon size={20} /></span>
-        <span><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
+        <span className="option-text"><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
       </button>;
     })}
   </div>;
