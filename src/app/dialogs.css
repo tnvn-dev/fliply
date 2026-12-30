@@ -32,16 +32,16 @@ form > [role=alert] { padding-top: 6px; }
 .credits > div + div { border-top: 1px solid var(--line); padding-top: 12px; }
 .credits > div { font-size: .9rem; }
 .settings .row { flex-wrap: wrap; }
-.theme-options { display: grid; gap: 8px; }
-.theme-options > strong { font-size: .875rem; }
-.theme-option { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px;
-  border: 1px solid var(--line); border-radius: 14px; background: var(--surface-warm); cursor: pointer;
-  font: inherit; text-align: left; }
-.theme-option[aria-checked=true] { border-color: var(--border-accent); background: var(--soft); }
-.theme-option:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.theme-swatch { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
-  border: 1px solid var(--line); background: var(--page); color: var(--ink); flex: none; }
-.theme-option .option-text { min-width: 0; text-align: left; }
-.theme-option strong { display: block; font-size: .95rem; }
-.theme-option small { display: block; color: var(--muted); font-size: .8rem; font-weight: 500; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.settings-row-label { font-size: .875rem; font-weight: 700; }
+.segmented { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px;
+  background: var(--surface-muted); border: 1px solid var(--line); }
+.segment { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; min-width: 72px; padding: 6px 14px; border-radius: 9px; border: 0;
+  background: transparent; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 650;
+  cursor: pointer; }
+.segment[aria-checked=true] { background: var(--paper); color: var(--accent-strong);
+  box-shadow: 0 1px 3px var(--shadow-tint); border: 1px solid var(--border-accent); }
+.segment:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.segment svg { width: 15px; height: 15px; flex: none; }
 @media (min-width: 540px) { .dialog-body { padding: 6px 26px 26px; } .dialog-top { margin-bottom: 18px; } }

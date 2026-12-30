@@ -53,20 +53,21 @@ const themeIcons: Record<Theme, typeof Sun> = { light: Sun, dark: Moon };
 function ThemePicker() {
   const { t } = useTranslation();
   const [theme, setTheme] = useState<Theme>(readTheme);
-  const options: { value: Theme; labelKey: string; hintKey: string }[] = [
-    { value: 'light', labelKey: 'common.themeLight', hintKey: 'common.themeLightHint' },
-    { value: 'dark', labelKey: 'common.themeDark', hintKey: 'common.themeDarkHint' },
+  const options: { value: Theme; labelKey: string }[] = [
+    { value: 'light', labelKey: 'common.themeLight' },
+    { value: 'dark', labelKey: 'common.themeDark' },
   ];
-  return <div className="theme-options" role="radiogroup" aria-label={t('common.theme')}>
-    <strong>{t('common.theme')}</strong>
-    {options.map(({ value, labelKey, hintKey }) => {
-      const Icon = themeIcons[value];
-      return <button type="button" role="radio" aria-checked={theme === value} key={value}
-        className="theme-option" onClick={() => { setTheme(value); saveTheme(value); applyTheme(value); }}>
-        <span className="theme-swatch" aria-hidden="true"><Icon size={20} /></span>
-        <span className="option-text"><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
-      </button>;
-    })}
+  return <div className="settings-row" role="radiogroup" aria-label={t('common.theme')}>
+    <span className="settings-row-label">{t('common.theme')}</span>
+    <div className="segmented">
+      {options.map(({ value, labelKey }) => {
+        const Icon = themeIcons[value];
+        return <button type="button" role="radio" aria-checked={theme === value} key={value}
+          className="segment" onClick={() => { setTheme(value); saveTheme(value); applyTheme(value); }}>
+          <Icon size={15} aria-hidden="true" />{t(labelKey)}
+        </button>;
+      })}
+    </div>
   </div>;
 }
 
@@ -75,20 +76,21 @@ const soundIcons: Record<SoundSetting, typeof Volume2> = { on: Volume2, off: Vol
 function SoundPicker() {
   const { t } = useTranslation();
   const [sound, setSound] = useState<SoundSetting>(readSound);
-  const options: { value: SoundSetting; labelKey: string; hintKey: string }[] = [
-    { value: 'on', labelKey: 'common.soundOn', hintKey: 'common.soundOnHint' },
-    { value: 'off', labelKey: 'common.soundOff', hintKey: 'common.soundOffHint' },
+  const options: { value: SoundSetting; labelKey: string }[] = [
+    { value: 'on', labelKey: 'common.soundOn' },
+    { value: 'off', labelKey: 'common.soundOff' },
   ];
-  return <div className="theme-options" role="radiogroup" aria-label={t('common.sound')}>
-    <strong>{t('common.sound')}</strong>
-    {options.map(({ value, labelKey, hintKey }) => {
-      const Icon = soundIcons[value];
-      return <button type="button" role="radio" aria-checked={sound === value} key={value}
-        className="theme-option" onClick={() => { setSound(value); saveSound(value); }}>
-        <span className="theme-swatch" aria-hidden="true"><Icon size={20} /></span>
-        <span className="option-text"><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
-      </button>;
-    })}
+  return <div className="settings-row" role="radiogroup" aria-label={t('common.sound')}>
+    <span className="settings-row-label">{t('common.sound')}</span>
+    <div className="segmented">
+      {options.map(({ value, labelKey }) => {
+        const Icon = soundIcons[value];
+        return <button type="button" role="radio" aria-checked={sound === value} key={value}
+          className="segment" onClick={() => { setSound(value); saveSound(value); }}>
+          <Icon size={15} aria-hidden="true" />{t(labelKey)}
+        </button>;
+      })}
+    </div>
   </div>;
 }
 
