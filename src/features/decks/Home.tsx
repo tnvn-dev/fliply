@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Ellipsis, Layers3, Pencil, Play, Plus, RotateCcw, Target } from 'lucide-react';
+import { ArrowRight, Ellipsis, Layers3, Play, Plus, RotateCcw, Target } from 'lucide-react';
 import { useWorkspace } from '../../app/workspace';
 import { getDeckName, type Deck } from '../../shared/model';
 import { Meter } from '../../shared/Meter';
@@ -8,7 +8,7 @@ import './home.css';
 
 function DailyGoal() {
   const { t } = useTranslation();
-  const { library, cards, start, open } = useWorkspace();
+  const { library, cards, start } = useWorkspace();
   const { session, goal } = library;
   const currentCount = library.studiedByDate[getDateKey()]?.length ?? 0;
   const canResume = session && session.currentCardIndex < session.cardIds.length;
@@ -21,9 +21,7 @@ function DailyGoal() {
     <div className="daily-goal">
       <h1>{t(hasFinished ? 'home.done' : 'home.greeting')}</h1>
       <div className="goal-row">
-        <button className="goal-edit" onClick={() => open({ type: 'goal' })} aria-label={t('home.adjust')}>
-          <Target />{t('home.goal')}<Pencil size={14} />
-        </button>
+        <span className="goal-edit"><Target />{t('home.goal')}</span>
         <strong>{label}</strong>
       </div>
       <Meter label={t('home.goal')} text={label} value={currentCount} max={goal} />

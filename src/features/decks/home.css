@@ -7,7 +7,7 @@
 .hero-art { width: 46%; position: absolute; z-index: -1; right: -2%; top: 4px; pointer-events: none; }
 .goal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; justify-content: space-between; margin: 6px 0 5px; }
 .goal-row .goal-edit, .goal-row strong { font-size: clamp(.76rem, 3.5vw, .9rem); color: var(--hero-muted); }
-.goal-row .goal-edit { gap: 6px; font-weight: 600; }
+.goal-row .goal-edit { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .goal-row svg { color: var(--hero-accent); }
 .goal-row strong { color: var(--hero-strong); font-weight: 800; font-variant-numeric: tabular-nums; }
 .hero progress { height: 9px; background: var(--highlight); border-radius: 6px; }

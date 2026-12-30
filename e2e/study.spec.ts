@@ -190,18 +190,24 @@ test('complete a session by keyboard only', async ({ page }) => {
   desktopOnly();
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   await page.goto('/');
-  await expect(button('Đổi mục tiêu')).toBeVisible();
-  for (let index = 0; index < 15 && !await button('Đổi mục tiêu').evaluate(el => el === document.activeElement); index++) {
-    await page.keyboard.press('Tab');
-  }
-  await expect(button('Đổi mục tiêu')).toBeFocused();
+  await expect(button('Cài đặt')).toBeVisible();
+  await button('Cài đặt').focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  // Open the goal form from the settings button labelled with the current goal.
+  const goalButton = dialog.getByRole('button', { name: /Mục tiêu hôm nay/ });
+  await goalButton.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('spinbutton')).toBeFocused();
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type('2');
   await page.keyboard.press('Enter');
-  await expect(button('Đổi mục tiêu')).toBeFocused();
-  await page.keyboard.press('Tab');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  // Tab from the header down to the study start button.
+  for (let index = 0; index < 30 && !await button('Bắt đầu học').evaluate(el => el === document.activeElement); index++) {
+    await page.keyboard.press('Tab');
+  }
   await expect(button('Bắt đầu học')).toBeFocused();
   await page.keyboard.press('Enter');
   for (const answer of ['air conditioner', 'antenna']) {

@@ -24,7 +24,8 @@ export async function checkLayout(page: Page) {
 }
 
 export async function setGoal(page: Page, goal: number) {
-  await press(page, 'Đổi mục tiêu');
+  await press(page, 'Cài đặt');
+  await page.getByRole('button', { name: /Mục tiêu hôm nay/ }).click();
   await page.getByRole('spinbutton').fill(String(goal));
   await press(page, 'Lưu');
   await expect(page.getByRole('dialog')).toHaveCount(0);
