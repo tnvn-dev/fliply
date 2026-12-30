@@ -18,7 +18,8 @@ appliances-016	electric drill	n	máy khoan điện	electric-drill	/ɪˈlɛktrɪk
 appliances-017	electric fan	n	quạt điện	electric-fan	/ɪˈlɛktrɪk fæn/
 appliances-018	electricity	n	điện, điện lực	electricity	/ɪˌlɛkˈtrɪsəti/
 appliances-019	freezer	n	tủ đông	freezer	/ˈfrizɝ/
-appliances-020	fridge/refrigerator	n	tủ lạnh	refrigerator	/ˈfrɪdʒ/, /rəˈfrɪdʒɝˌeɪtɝ/
+appliances-020	fridge	n	tủ lạnh	refrigerator	/ˈfrɪdʒ/
+appliances-052	refrigerator	n	tủ lạnh	refrigerator	/rəˈfrɪdʒɝˌeɪtɝ/
 appliances-021	gas cooker	n	bếp ga	gas-stove	/ˈɡæs ˈkʊkər/
 appliances-022	gas stove	n	bếp ga	gas-stove	/ˈɡæs stoʊv/
 appliances-023	hairdryer	n	máy sấy tóc	hairdryer	/ˈhɛr ˌdraɪər/
@@ -44,9 +45,11 @@ appliances-042	scale	n	cái cân	scale	/ˈskeɪl/
 appliances-043	sewing machine	n	máy may	sewing-machine	/ˈsoʊɪŋ məˈʃin/
 appliances-044	stove	n	bếp lò, lò sưởi	wood-stove	/ˈstoʊv/
 appliances-045	telephone	n	điện thoại	telephone	/ˈtɛləˌfoʊn/
-appliances-046	television/TV	n	ti vi	television	/ˈtɛləˌvɪʒən/, /ˌtiˈvi/
+appliances-046	television	n	ti vi	television	/ˈtɛləˌvɪʒən/
+appliances-053	TV	n	ti vi	television	/ˌtiˈvi/
 appliances-047	toaster	n	máy nướng bánh mì	toaster	/ˈtoʊstɝ/
-appliances-048	torch/flashlight	n	đèn pin	flashlight	/ˈtɔrtʃ/, /ˈflæʃˌlaɪt/
+appliances-048	torch	n	đèn pin	flashlight	/ˈtɔrtʃ/
+appliances-054	flashlight	n	đèn pin	flashlight	/ˈflæʃˌlaɪt/
 appliances-049	vacuum cleaner	n	máy hút bụi	vacuum-cleaner	/ˈvækjum ˈklinər/
 appliances-050	video recorder	n	máy quay phim	camcorder	/ˈvɪdioʊ rɪˈkɔrdər/
 appliances-051	washing machine	n	máy giặt	washing-machine	/ˈwɑʃɪŋ məˈʃin/
