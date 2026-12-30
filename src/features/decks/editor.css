@@ -7,7 +7,7 @@
 .photo-picker, .card-detail { display: flex; align-items: center; gap: 12px; }
 .card-detail { flex-wrap: wrap; padding-bottom: 10px; }
 .card-detail > div:not(.preview) { flex: 1 1 125px; }
-.preview { display: grid; place-items: center; width: 34%; max-width: 138px; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: #f3f2fc; color: var(--muted); }
+.preview { display: grid; place-items: center; width: 34%; max-width: 138px; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; background: var(--surface-warm); color: var(--muted); }
 .preview .photo, .gallery-grid .photo { min-height: 0; min-width: 0; }
 .gallery { margin-top: 14px; gap: 10px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

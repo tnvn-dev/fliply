@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Images, Target } from 'lucide-react';
+import { Images, Moon, Sun, Target } from 'lucide-react';
 import { LanguagePicker } from './Header';
+import { applyTheme, readTheme, saveTheme, type Theme } from './theme';
 import { useWorkspace, type Panel } from './workspace';
 import { Modal } from '../shared/Modal';
 import type { StudySession } from '../shared/model';
@@ -19,6 +20,7 @@ export function Panels({ panel, onBegin }: Props) {
     case 'settings': return <Modal title={t('nav.settings')} onClose={close}>
       <div className="stack settings">
         <div className="row"><strong>{t('nav.language')}</strong><LanguagePicker isFull /></div>
+        <ThemePicker />
         <button className="outline" onClick={() => open({ type: 'goal' })}>
           <Target />{t('home.goal')} · {t('common.cards', { count: library.goal })}
         </button>
@@ -42,6 +44,28 @@ export function Panels({ panel, onBegin }: Props) {
     case 'cardMenu': case 'deckMenu': case 'deckForm': case 'remove':
       return <DeckActions action={panel.type} deck={panel.deck} card={'card' in panel ? panel.card : undefined} />;
   }
+}
+
+const themeIcons: Record<Theme, typeof Sun> = { light: Sun, dark: Moon };
+
+function ThemePicker() {
+  const { t } = useTranslation();
+  const [theme, setTheme] = useState<Theme>(readTheme);
+  const options: { value: Theme; labelKey: string; hintKey: string }[] = [
+    { value: 'light', labelKey: 'common.themeLight', hintKey: 'common.themeLightHint' },
+    { value: 'dark', labelKey: 'common.themeDark', hintKey: 'common.themeDarkHint' },
+  ];
+  return <div className="theme-options" role="radiogroup" aria-label={t('common.theme')}>
+    <strong>{t('common.theme')}</strong>
+    {options.map(({ value, labelKey, hintKey }) => {
+      const Icon = themeIcons[value];
+      return <button type="button" role="radio" aria-checked={theme === value} key={value}
+        className="theme-option" onClick={() => { setTheme(value); saveTheme(value); applyTheme(value); }}>
+        <span className="theme-swatch" aria-hidden="true"><Icon size={20} /></span>
+        <span><strong>{t(labelKey)}</strong><small>{t(hintKey)}</small></span>
+      </button>;
+    })}
+  </div>;
 }
 
 function GoalForm() {

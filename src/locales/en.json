@@ -57,7 +57,11 @@
     "storageHelp": "Personal cards, uploaded photos and progress are only stored in this browser. Clearing site data erases them.",
     "settingsHelp": "Study at least one card every day to keep your streak going.",
     "change": "Change",
-    "theme": "Dark mode",
+    "theme": "Appearance",
+    "themeLight": "Light",
+    "themeLightHint": "Bright background for daytime reading",
+    "themeDark": "Dark",
+    "themeDarkHint": "Easy on the eyes and battery",
     "saving": "Saving…",
     "learned": "Learned"
   },

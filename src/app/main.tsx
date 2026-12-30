@@ -2,11 +2,14 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/plus-jakarta-sans';
 import './base.css';
 import { initializeLanguage } from '../i18n';
+import { initializeTheme } from './theme';
 import { LibraryStore } from '../features/decks/storage';
 import { createLibrary } from '../shared/model';
 import { App } from './App';
 
 async function boot() {
+  // Apply before first paint so the stored theme never flashes the wrong palette.
+  initializeTheme();
   await initializeLanguage();
   const root = createRoot(document.getElementById('root')!);
   const store = new LibraryStore();

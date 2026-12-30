@@ -54,7 +54,11 @@
     "storageHelp": "Thẻ cá nhân, ảnh bạn thêm và tiến độ chỉ được lưu trong trình duyệt này. Xóa dữ liệu trang web sẽ xóa chúng.",
     "settingsHelp": "Học ít nhất một thẻ mỗi ngày để duy trì chuỗi ngày học.",
     "change": "Thay đổi",
-    "theme": "Chế độ tối",
+    "theme": "Giao diện",
+    "themeLight": "Sáng",
+    "themeLightHint": "Nền sáng, dễ đọc ban ngày",
+    "themeDark": "Tối",
+    "themeDarkHint": "Nền tối dịu mắt, tiết kiệm pin",
     "saving": "Đang lưu…",
     "learned": "Đã học"
   },
