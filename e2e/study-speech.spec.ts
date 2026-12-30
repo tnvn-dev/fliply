@@ -1,0 +1,104 @@
+import { expect, test } from '@playwright/test';
+import { checkLayout, press } from './controls';
+import { mockSpeechRecognition, readSpeechMock, removeSpeechRecognition } from './speech-mock';
+
+test('pick speak mode once, answer by voice and keep it after reload', async ({ page }) => {
+  await mockSpeechRecognition(page, [{ transcript: 'air conditioner.' }]);
+  await page.goto('/');
+  await press(page, 'Học bộ Thiết bị gia dụng');
+  // The mode picker shows once at the start of a session.
+  await expect(page.locator('.mode-picker')).toBeVisible();
+  await press(page, 'Nói');
+  await expect(page.locator('.mode-picker')).toHaveCount(0);
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Kiểm tra' })).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await checkLayout(page);
+  await page.setViewportSize({ width: 568, height: 320 });
+  await checkLayout(page);
+  await press(page, 'Đọc to');
+  await expect(page.locator('.answer .correct')).toContainText('Đã học');
+  await press(page, 'Tiếp theo');
+  // The next card stays in speak mode; there is no way back to typing mid-session.
+  await expect(page.getByRole('button', { name: 'Đọc to' })).toBeVisible();
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+  await expect(page.locator('.mode-picker')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Đọc to' })).toBeVisible();
+});
+
+test('retry a wrong spoken answer', async ({ page }) => {
+  await mockSpeechRecognition(page, [{ transcript: 'fan' }, { transcript: 'air conditioner' }]);
+  await page.goto('/');
+  await press(page, 'Học bộ Thiết bị gia dụng');
+  await press(page, 'Nói');
+  await press(page, 'Đọc to');
+  await expect(page.getByRole('alert')).toContainText('Chưa đúng');
+  await expect(page.locator('.speak-status')).toContainText('fan');
+  await expect(page.locator('.answer')).toHaveCount(0);
+  await press(page, 'Đọc to');
+  await expect(page.locator('.answer .correct')).toBeVisible();
+});
+
+test('use on-device speech when the language pack is ready', async ({ page }) => {
+  await mockSpeechRecognition(page, [{ transcript: 'air conditioner' }], { localAvailability: 'available' });
+  await page.goto('/');
+  await press(page, 'Học bộ Thiết bị gia dụng');
+  await press(page, 'Nói');
+  await press(page, 'Đọc to');
+  await expect(page.locator('.answer .correct')).toBeVisible();
+  const mockState = await readSpeechMock(page);
+  expect(mockState.lastOptions?.processLocally).toBe(true);
+  expect(mockState.availableCalls).toBe(1);
+  expect(mockState.installCalls).toBe(0);
+});
+
+test('fall back to on-device speech after a network error', async ({ page }) => {
+  await mockSpeechRecognition(page, [{ error: 'network' }, { transcript: 'air conditioner' }], {
+    localAvailability: 'downloadable',
+  });
+  await page.goto('/');
+  await press(page, 'Học bộ Thiết bị gia dụng');
+  await press(page, 'Nói');
+  await press(page, 'Đọc to');
+  await expect(page.getByRole('alert')).toContainText('Nhấn micrô lần nữa');
+  let mockState = await readSpeechMock(page);
+  expect(mockState.lastOptions?.processLocally).toBe(false);
+  expect(mockState.installCalls).toBe(0);
+  await press(page, 'Đọc to');
+  await expect(page.locator('.answer .correct')).toBeVisible();
+  mockState = await readSpeechMock(page);
+  expect(mockState.lastOptions?.processLocally).toBe(true);
+  expect(mockState.installCalls).toBe(1);
+});
+
+test('report the network error again when the on-device pack cannot be installed', async ({ page }) => {
+  await mockSpeechRecognition(page, [{ error: 'network' }, { error: 'network' }], {
+    localAvailability: 'downloadable',
+    installResult: false,
+  });
+  await page.goto('/');
+  await press(page, 'Học bộ Thiết bị gia dụng');
+  await press(page, 'Nói');
+  await press(page, 'Đọc to');
+  await expect(page.getByRole('alert')).toContainText('Nhấn micrô lần nữa');
+  await press(page, 'Đọc to');
+  await expect(page.getByRole('alert')).toContainText('Kiểm tra mạng');
+  const mockState = await readSpeechMock(page);
+  expect(mockState.installCalls).toBe(1);
+  expect(mockState.lastOptions?.processLocally).toBe(false);
+});
+
+test('explain unsupported browsers and keep the mic disabled', async ({ page }) => {
+  await removeSpeechRecognition(page);
+  await page.goto('/');
+  await press(page, 'Học bộ Thiết bị gia dụng');
+  await press(page, 'Nói');
+  await expect(page.getByRole('alert')).toContainText('chưa hỗ trợ');
+  await expect(page.getByRole('button', { name: 'Đọc to' })).toBeDisabled();
+  // There is no mid-session switch back to typing; leave and start a new session to type instead.
+  await press(page, 'Tạm dừng', 'link');
+  await press(page, 'Học bộ Thiết bị gia dụng');
+  await press(page, 'Nhập');
+  await expect(page.getByRole('textbox')).toBeVisible();
+});

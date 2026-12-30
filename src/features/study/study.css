@@ -7,17 +7,31 @@ main.shell.page-study:has(.study) {
 }
 .study, .results { margin: auto; width: min(100%, 660px); text-align: center; }
 .study { display: flex; flex-direction: column; min-height: 0; margin-block: 0; }
-.study-head h1 { font-size: clamp(1rem, 2vw, 1.2rem); }
-.study-progress { margin: 0 6px 6px; gap: 12px; font-size: .82rem; font-weight: 700; color: var(--muted); }
-.study-progress progress { background: #e5e3f3; }
+.study-head { gap: 6px; }
+.study-head .icon { flex: none; }
+/* The deck title is hidden for now; keep the row so back/shuffle stay put. */
+.study-head h1 { display: none; }
+/* Progress bar and mastery counter are hidden for now; markup kept for later reuse. */
+.study-progress, .correct-count { display: none; }
 .notice { font-size: .9rem; margin-bottom: 8px; }
+/* Answer-mode picker sits at the top of the study screen, once per session. */
+.mode-picker { display: flex; gap: 8px; margin: 2px 6px 8px; }
+.mode-picker button {
+  flex: 1; min-height: 46px; padding: 8px 12px; gap: 7px; border-radius: 12px;
+  font-size: .92rem; font-weight: 700; color: #4b4a63; background: #ecebf5;
+  border: 1px solid transparent;
+}
+.mode-picker button[aria-pressed=true] {
+  background: var(--paper); color: var(--accent); border-color: #d4cef8;
+  box-shadow: 0 1px 3px rgb(47 36 91 / 16%);
+}
+.mode-picker button svg { width: 17px; height: 17px; }
 .flashcard, .results { border: 1px solid var(--line); background: var(--paper); border-radius: 20px; box-shadow: var(--shadow); }
 .flashcard { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding-bottom: 8px; }
 .study > :not(.flashcard), .flashcard > :not(.visual) { flex-shrink: 0; }
 .flashcard > :not(.visual) { margin-inline: 8px; }
-.flash-tools { padding-left: 4px; gap: 6px; margin-bottom: -3px; }
+.flash-tools { padding-left: 0; gap: 6px; margin-bottom: -3px; }
 .part:not(:empty) { padding: 4px 9px; background: var(--soft); color: #533fc0; font-size: .78rem; border-radius: 18px; font-weight: 700; }
-.correct-count { margin-left: auto; font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
 .visual {
   display: grid; place-items: center; position: relative; width: 100%; min-height: 100px;
   aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #f6f6fb;
@@ -39,6 +53,21 @@ main.shell.page-study:has(.study) {
 .ipa { font-family: system-ui, sans-serif; font-size: 1.1rem; line-height: 1.4; }
 .guess .ipa, .guess [role=alert] { flex-basis: 100%; min-width: 0; padding: 0; }
 .guess .ipa { color: var(--ink); font-weight: 500; }
+.guess.speak { justify-content: center; gap: 8px; }
+/* Compact mic + hint row: the photo below carries the answer, controls stay small. */
+.guess .mic {
+  flex: none; width: 48px; height: 48px; min-width: 48px; min-height: 48px; padding: 0; border-radius: 50%;
+  color: #fff; background: var(--accent); box-shadow: 0 4px 12px #4938c540;
+}
+.guess .mic[data-listening=true] { background: var(--danger); box-shadow: 0 0 0 5px #b92f4326; }
+.guess .mic svg { width: 21px; height: 21px; }
+.guess.speak .hint { padding: 6px 9px; gap: 4px; font-size: .8rem; min-height: 44px; }
+.guess .speak-messages { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.guess .speak-status { min-width: 0; padding: 0; font-size: .85rem; font-weight: 600; line-height: 1.35; }
+.guess .speak-status:empty { display: none; }
+.guess .speak-status[data-status=listening] { color: var(--accent); }
+.guess .speak-messages [role=alert] { flex: none; }
+@media (hover: hover) { .guess .mic:hover:not(:disabled) { background: #4e39c4; } }
 .answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; animation: reveal .2s ease-out; }
 .answer h2 { font-size: clamp(1.42rem, 5.5vw, 1.95rem); }
 .answer h3 { color: var(--accent); font-size: clamp(1.15rem, 4.8vw, 1.45rem); }
@@ -58,8 +87,8 @@ main.shell.page-study[data-keyboard] {
 }
 [data-keyboard] .warning { margin-bottom: 4px; padding: 4px; font-size: .8rem; }
 [data-keyboard] .study { margin-block: auto; }
-[data-keyboard] .study-head, [data-keyboard] .study-progress, [data-keyboard] .notice,
-[data-keyboard] .flash-tools, [data-keyboard] #flip-help { display: none; }
+[data-keyboard] .study-head, [data-keyboard] .study-progress, [data-keyboard] .mode-picker,
+[data-keyboard] .notice, [data-keyboard] .flash-tools, [data-keyboard] #flip-help { display: none; }
 [data-keyboard] .flashcard { padding: 0; border: 0; box-shadow: none; background: transparent; }
 [data-keyboard] .flashcard > :not(.visual) { margin-inline: 0; }
 [data-keyboard] .visual { min-height: 64px; }
@@ -72,7 +101,6 @@ main.shell.page-study[data-keyboard] {
     width: min(100%, 980px); flex: 1; display: grid; column-gap: 12px; align-items: center;
     grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr);
   }
-  .study-head h1 { font-size: .92rem; }
   .study-progress { margin: 0; }
   .notice { grid-column: 1 / -1; }
   #flip-help { display: none; }
@@ -84,6 +112,10 @@ main.shell.page-study[data-keyboard] {
   .visual { grid-area: 1 / 1 / -1 / 2; aspect-ratio: auto; max-height: 100cqh; }
   .guess, .answer { align-self: center; }
   .guess .hint span { display: none; }
+  .flash-tools { gap: 4px; }
+  .mode-picker { margin-inline: 0; }
+  .mode-picker button { min-height: 44px; padding: 6px 8px; font-size: .85rem; }
+  .mode-picker button svg { display: none; }
   .attribution { grid-column: 1 / -1; }
   [data-keyboard] .flashcard {
     grid-template-columns: minmax(0, 1fr) max(288px, 42%); grid-template-rows: 1fr 1fr;
@@ -102,6 +134,22 @@ main.shell.page-study[data-keyboard] {
   .answer h2 { font-size: 1.15rem; }
   .answer h3, .answer .ipa { font-size: 1rem; }
   .answer .correct, .answer .skipped { font-size: .82rem; }
+  .guess.speak {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 8px; row-gap: 2px;
+    align-items: center; justify-content: stretch;
+  }
+  .guess.speak .mic { grid-row: 1; grid-column: 1; width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .guess.speak .mic svg { width: 22px; height: 22px; }
+  .guess.speak .hint { grid-row: 1; grid-column: 2; }
+  .guess.speak .speak-messages { grid-row: 1; grid-column: 3; gap: 2px; }
+  .guess.speak .ipa { grid-row: 2; grid-column: 1 / -1; }
+  .guess.speak .speak-status { font-size: .8rem; line-height: 1.25; text-align: left; }
+  .guess.speak [role=alert] { text-align: left; }
+}
+
+@media (forced-colors: active) {
+  .mode-picker button[aria-pressed=true] { background: Highlight; color: HighlightText; }
+  .guess .mic { border: 1px solid ButtonText; }
 }
 
 .results { margin-top: min(6vh, 48px); align-items: center; padding: 26px 16px; max-width: 520px; gap: 13px; }
