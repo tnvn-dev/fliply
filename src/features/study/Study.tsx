@@ -18,9 +18,9 @@ export function Study({ session }: { session: StudySession }) {
   const { cardIds, currentCardIndex, outcome } = session;
   const currentCardId = cardIds[currentCardIndex];
   const currentCard = cards.find(card => card.id === currentCardId);
-  // The answer mode is picked once when a session starts; mid-session resumes keep the stored choice.
+  // The answer mode picker shows whenever a session view opens with an unanswered
+  // card — including mid-session resumes — and steps aside once the learner answers.
   const [chosenMode, setChosenMode] = useState<StudyMode>();
-  const isSessionStart = currentCardIndex === 0 && !outcome;
   const studyMode = chosenMode ?? readStudyMode();
   const title = deck ? getDeckName(deck, i18n.language) : t(session.mode === 'daily' ? 'study.daily'
     : session.mode === 'review' ? 'study.reviewTitle' : 'library.selection');
@@ -45,7 +45,7 @@ export function Study({ session }: { session: StudySession }) {
       <button className="icon" disabled={isSaving || currentCardIndex + (outcome ? 2 : 1) >= cardIds.length}
         onClick={handleShuffle} aria-label={t('study.shuffle')} title={t('study.shuffle')}><Shuffle /></button>
     </div>
-    {isSessionStart && chosenMode === undefined && <div className="mode-picker" role="group" aria-label={t('study.mode')}>
+    {chosenMode === undefined && !outcome && <div className="mode-picker" role="group" aria-label={t('study.mode')}>
       <button type="button" aria-pressed={studyMode === 'type'} onClick={() => handleStudyModeChange('type')}>
         <Keyboard />{t('study.typeMode')}
       </button>
