@@ -39,6 +39,10 @@ main.shell.page-study:has(.study) {
 .visual .photo { position: absolute; inset: 0; object-fit: contain; }
 .visual .info { position: absolute; bottom: 0; right: 0; color: var(--visual-ink); isolation: isolate; }
 .visual .info::before { background: var(--visual-halo); border-radius: 50%; inset: 7px; content: ''; position: absolute; z-index: -1; }
+/* With credits open, shrink the photo first, then let the card grow with the text. */
+.study:has(.attribution) { flex: 1; }
+.flashcard:has(.attribution) { flex: 1; min-height: auto; }
+.flashcard:has(.attribution) .visual { flex: 1; aspect-ratio: auto; }
 .attribution .photo-credit { justify-content: center; }
 .guess { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
 .guess input:not([hidden]) {
@@ -130,6 +134,7 @@ main.shell.page-study[data-keyboard] {
     width: min(100%, 980px); flex: 1; display: grid; column-gap: 12px; align-items: center;
     grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr);
   }
+  .study:has(.attribution) { grid-template-rows: auto auto 1fr; }
   .study-progress { margin: 0; }
   .notice { grid-column: 1 / -1; }
   #flip-help { display: none; }

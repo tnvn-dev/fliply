@@ -3,13 +3,7 @@ import { useWorkspace } from '../../app/workspace';
 import { Modal } from '../../shared/Modal';
 import { getDeckName } from '../../shared/model';
 import { PhotoCredit } from '../../shared/PhotoCredit';
-import { catalog, photos } from './catalog';
-
-const coverIds: Record<string, string> = {
-  appliances: '1556912172-45b7abe8b7e1',
-  'family-and-friends': '1511632765486-a01980e01a18',
-  'places-and-buildings': '1534351590666-13e3e96b5017',
-};
+import { catalog, coversByTopicId, photos } from './catalog';
 
 export function Credits() {
   const { t, i18n } = useTranslation();
@@ -27,11 +21,13 @@ export function Credits() {
       <p>{t('credits.edited')}</p>
       <p>{t('credits.sameLicense')}</p>
       <h3>{t('credits.covers')}</h3>
-      <div className="inline">
-        {catalog.filter(deck => deck.cover).map(deck => <a key={deck.id} target="_blank" rel="noreferrer"
-          href={'https://images.unsplash.com/photo-' + coverIds[deck.id]}>{getDeckName(deck, i18n.language)}</a>)}
-        <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash License</a>
-      </div>
+      {catalog.map(deck => {
+        const cover = coversByTopicId.get(deck.id);
+        return cover && <div className="cover-credit" key={deck.id}>
+          <strong>{getDeckName(deck, i18n.language)}</strong>
+          <PhotoCredit photo={cover} />
+        </div>;
+      })}
       <h3>{t('credits.photos')}</h3>
       {photos.map(photo => <div key={photo.id}>
         <strong>{photo.descriptions[i18n.language] ?? photo.descriptions.vi}</strong>

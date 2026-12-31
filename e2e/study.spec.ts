@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { checkLayout, desktopOnly, press, setGoal } from './controls';
+import { applianceCardCount, bundledDeckCount, checkLayout, desktopOnly, press, setGoal } from './controls';
 
 test('answer two cards, skip the third, switch languages, reload and review just the skip', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('.deck-tile')).toHaveCount(3);
+  await expect(page.locator('.deck-tile')).toHaveCount(bundledDeckCount);
   await checkLayout(page);
   await setGoal(page, 3);
   await press(page, 'Bắt đầu học');
@@ -55,7 +55,7 @@ test('answer two cards, skip the third, switch languages, reload and review just
   await expect(page.getByRole('button', { name: 'Review skipped cards' })).toHaveCount(0);
   await press(page, 'Back home', 'link');
   await expect(page.locator('.goal-row')).toContainText('3 / 3 cards');
-  await expect(page.locator('.deck-tile').first()).toContainText('0/51');
+  await expect(page.locator('.deck-tile').first()).toContainText(`0/${applianceCardCount}`);
   await press(page, 'Open Appliances', 'link');
   const filter = page.getByRole('combobox', { name: 'Filter by status' });
   await filter.selectOption('learned');
@@ -72,7 +72,7 @@ test('show just the current picture, validate attempts, toggle IPA and reuse the
     if (new URL(request.url()).pathname.startsWith('/images/')) requests.push(request.url());
   });
   await page.goto('/');
-  await expect(page.locator('.deck-tile')).toHaveCount(3);
+  await expect(page.locator('.deck-tile')).toHaveCount(bundledDeckCount);
   expect(requests).toHaveLength(0);
   await press(page, 'Học bộ Thiết bị gia dụng');
   const image = page.locator('.visual img');
@@ -112,6 +112,36 @@ test('show just the current picture, validate attempts, toggle IPA and reuse the
   await expect(image).not.toHaveAttribute('src', imageUrl!);
   await expect(input).toHaveValue('');
   await expect(page.locator('.ipa')).toHaveCount(0);
+});
+
+test('long photo credits stay inside the card after rotating a small phone', async ({ page }) => {
+  await page.goto('/');
+  const language = page.locator('header select');
+  await language.selectOption('en');
+  await press(page, 'Open Shopping and Services', 'link');
+  await page.getByRole('searchbox').fill('bank');
+  await expect(page.locator('.word-list strong')).toHaveText(['bank']);
+  await press(page, 'Study these cards');
+  await press(page, 'Flip card');
+  await press(page, 'Photo information');
+  const credit = page.locator('.attribution');
+  await expect(credit.getByRole('link')).toHaveCount(2);
+  for (const [width, height] of [[320, 568], [568, 320]]) {
+    await page.setViewportSize({ width, height });
+    for (const locale of ['vi', 'en']) {
+      await language.selectOption(locale);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await checkLayout(page);
+      await expect(page.locator('.study-actions button')).toBeInViewport({ ratio: 1 });
+      const overflowPx = await page.locator('.flashcard').evaluate(card => card.scrollHeight - card.clientHeight);
+      expect(overflowPx).toBeLessThanOrEqual(1);
+      await credit.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await expect(credit).toBeInViewport({ ratio: 1 });
+    }
+  }
+  await press(page, 'Photo information');
+  await expect(credit).toHaveCount(0);
+  await expect(page.locator('.answer h2')).toHaveText('bank');
 });
 
 test('opening an IPA hint keeps the study controls on screen on small phones', async ({ page }) => {
@@ -159,7 +189,7 @@ test('mastery needs twenty separate correct entries even with a one-card daily g
   await press(page, 'Về trang chủ', 'link');
   await page.reload();
   await expect(page.locator('.goal-row')).toContainText('1 / 1 thẻ');
-  await expect(page.locator('.deck-tile').first()).toContainText('1/51');
+  await expect(page.locator('.deck-tile').first()).toContainText(`1/${applianceCardCount}`);
   await press(page, 'Mở bộ Thiết bị gia dụng', 'link');
   await page.getByRole('combobox', { name: 'Lọc theo trạng thái' }).selectOption('known');
   await expect(page.locator('.word-list strong')).toHaveText(['air conditioner']);

@@ -1,0 +1,67 @@
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+time-001	a.m.	adv	(thể hiện giờ) buổi sáng	am-time	/ˌeɪˈɛm/
+time-002	afternoon	n	buổi chiều (sau 12 p.m.)	afternoon	/ˌæftɝˈnun/
+time-003	appointment	n	cuộc hẹn	appointment	/əˈpɔɪntmənt/
+time-004	birthday	n	sinh nhật	birthday	/ˈbɝθˌdeɪ/
+time-005	century	n	thế kỉ	century	/ˈsɛntʃɝi/
+time-006	clock	n	đồng hồ	clock	/ˈklɑk/
+time-007	daily	adj & adv	hằng ngày, mỗi ngày	daily	/ˈdeɪli/
+time-008	date	n	ngày tháng	date	/ˈdeɪt/
+time-009	day	n	ngày	day	/ˈdeɪ/
+time-010	diary	n	quyển nhật kí	diary	/ˈdaɪɝi/
+time-011	evening	n	buổi tối	evening	/ˈivnɪŋ/
+time-012	fortnight	n	hai tuần	fortnight	/ˈfɔrtˌnaɪt/
+time-013	half past	n	giờ rưỡi	half-past	/ˌhæf ˈpæst/
+time-014	holiday	n	kỳ nghỉ	holiday	/ˈhɑləˌdeɪ/
+time-015	hour	n	tiếng đồng hồ	hour	/ˈaʊɝ/
+time-016	meeting	n	cuộc họp	meeting	/ˈmitɪŋ/
+time-017	midnight	n	nửa đêm	midnight	/ˈmɪdˌnaɪt/
+time-018	minute	n	phút	minute	/ˈmɪnɪt/
+time-019	moment	n	khoảnh khắc	moment	/ˈmoʊmənt/
+time-020	month	n	tháng	month	/ˈmənθ/
+time-021	monthly	adj & adv	hằng tháng	monthly	/ˈmənθli/
+time-022	morning	n	buổi sáng	morning	/ˈmɔrnɪŋ/
+time-023	night	n	đêm	night	/ˈnaɪt/
+time-024	noon	n	giữa trưa (12 giờ trưa)	noon	/ˈnun/
+time-025	o'clock	n	giờ (chỉ giờ chẵn)	oclock	/əˈklɑk/
+time-026	p.m.	adv	(thể hiện giờ) chiều tối	pm-time	/ˌpiˈɛm/
+time-027	past	prep	(giờ) hơn	past	/ˈpæst/
+time-028	quarter past	n	(giờ hơn) 15 phút	quarter-past	/ˌkwɔrtər ˈpæst/
+time-029	quarter to	n	(giờ kém) 15 phút	quarter-to	/ˈkwɔrtər tu/
+time-030	second	n	giây	second	/ˈsɛkənd/
+time-031	time	n	thời gian	time	/ˈtaɪm/
+time-032	today	n	hôm nay	today	/təˈdeɪ/
+time-033	tomorrow	adv & n	ngày mai	tomorrow	/təˈmɑˌroʊ/
+time-034	tonight	adv & n	đêm nay	tonight	/təˈnaɪt/
+time-035	week	n	tuần	week	/ˈwik/
+time-036	weekday	n	ngày trong tuần	weekday	/ˈwikˌdeɪ/
+time-037	weekend	n	cuối tuần	weekend	/ˈwiˌkɛnd/
+time-038	weekly	adj & adv	hằng tuần	weekly	/ˈwikli/
+time-039	working hour	n	giờ làm việc	working-hour	/ˈwɝkɪŋ ˈaʊɝ/
+time-040	year	n	năm	year	/ˈjɪr/
+time-041	yearly	adj & adv	hằng năm	yearly	/ˈjɪrli/
+time-042	yesterday	adv	hôm qua	yesterday	/ˈjɛstɝˌdeɪ/
+time-043	January	n	tháng Một	january	/ˈdʒænjuˌɛri/
+time-044	February	n	tháng Hai	february	/ˈfɛbruˌɛri/
+time-045	March	n	tháng Ba	march	/ˈmɑrtʃ/
+time-046	April	n	tháng Tư	april	/ˈeɪprəl/
+time-047	May	n	tháng Năm	may	/ˈmeɪ/
+time-048	June	n	tháng Sáu	june	/ˈdʒun/
+time-049	July	n	tháng Bảy	july	/dʒuˈlaɪ/
+time-050	August	n	tháng Tám	august	/ˈɑɡəst/
+time-051	September	n	tháng Chín	september	/sɛpˈtɛmbɝ/
+time-052	October	n	tháng Mười	october	/ɑkˈtoʊbɝ/
+time-053	November	n	tháng Mười một	november	/noʊˈvɛmbɝ/
+time-054	December	n	tháng Mười hai	december	/dɪˈsɛmbɝ/
+time-055	Monday	n	thứ Hai	monday	/ˈmənˌdeɪ/
+time-056	Tuesday	n	thứ Ba	tuesday	/ˈtuzˌdeɪ/
+time-057	Wednesday	n	thứ Tư	wednesday	/ˈwɛnzˌdeɪ/
+time-058	Thursday	n	thứ Năm	thursday	/ˈθɝzˌdeɪ/
+time-059	Friday	n	thứ Sáu	friday	/ˈfraɪˌdeɪ/
+time-060	Saturday	n	thứ Bảy	saturday	/ˈsætərˌdeɪ/
+time-061	Sunday	n	Chủ nhật	sunday	/ˈsənˌdeɪ/
+time-062	spring	n	mùa xuân	spring	/ˈsprɪŋ/
+time-063	summer	n	mùa hạ	summer	/ˈsəmɝ/
+time-064	autumn	n	mùa thu	autumn	/ˈɔtəm/
+time-065	fall	n	mùa thu	autumn	/ˈfɑl/
+time-066	winter	n	mùa đông	winter	/ˈwɪntɝ/

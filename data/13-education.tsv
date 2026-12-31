@@ -1,0 +1,83 @@
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+education-001	absent	adj	vắng mặt	absent	/ˈæbsənt/
+education-002	advanced	adj	nâng cao	advanced	/ədˈvænst/
+education-003	arithmetic	n	số học	arithmetic	/əˈrɪθmətɪk/
+education-004	art	n	môn Mĩ thuật	art	/ˈɑrt/
+education-005	beginner	n	người mới bắt đầu	beginner	/bɪˈɡɪnɝ/
+education-006	bell	n	chuông	bell	/ˈbɛl/
+education-007	biology	n	môn Sinh học	biology	/baɪˈɑlədʒi/
+education-008	blackboard	n	bảng đen	blackboard	/ˈblækˌbɔrd/
+education-009	board	n	bảng	board	/ˈbɔrd/
+education-010	book	n	sách	book	/ˈbʊk/
+education-011	bookshelf	n	kệ sách	bookshelf	/ˈbʊkˌʃɛlf/
+education-012	break	n	giờ nghỉ giải lao	break	/ˈbreɪk/
+education-013	break time	n	giờ nghỉ giải lao	break	/ˈbreɪk ˈtaɪm/
+education-014	break up	phr v	kết thúc; chia ra	break-up	/ˈbreɪk ˈʌp/
+education-015	certificate	n	giấy chứng nhận	certificate	/sɝˈtɪfɪkət/
+education-016	chemistry	n	môn Hóa học	chemistry	/ˈkɛməstri/
+education-017	class	n	lớp học	class	/ˈklæs/
+education-018	classroom	n	phòng học	school	/ˈklæsˌrum/
+education-019	clever	adj	thông minh	clever	/ˈklɛvɝ/
+education-020	coach	n	huấn luyện viên	coach	/ˈkoʊtʃ/
+education-021	college	n	trường cao đẳng	college	/ˈkɑlɪdʒ/
+education-022	composition	n	bài luận	composition	/ˌkɑmpəˈzɪʃən/
+education-023	course	n	khóa học	course	/ˈkɔrs/
+education-024	curriculum	n	chương trình học	curriculum	/kɝˈɪkjələm/
+education-025	dictionary	n	từ điển	dictionary	/ˈdɪkʃəˌnɛri/
+education-026	diploma	n	bằng cấp	diploma	/dɪˈploʊmɑ/
+education-027	drama	n	vở kịch	drama	/ˈdrɑmə/
+education-028	economics	n	kinh tế học	economics	/ˌɛkəˈnɑmɪks/
+education-029	elementary	adj	cơ bản	elementary	/ˌɛləˈmɛntɝri/
+education-030	essay	n	bài luận	essay	/ˈɛˌseɪ/
+education-031	geography	n	môn Địa lí	geography	/dʒiˈɑɡrəfi/
+education-032	history	n	môn Lịch sử	history	/ˈhɪstɝi/
+education-033	handwriting	n	chữ viết tay	handwriting	/ˈhænˌdraɪtɪŋ/
+education-034	homework	n	bài tập về nhà	homework	/ˈhoʊmˌwɝk/
+education-035	information	n	thông tin	information	/ˌɪnfɝˈmeɪʃən/
+education-036	instruction	n	sự hướng dẫn	instruction	/ˌɪnˈstrəkʃən/
+education-037	instructor	n	người hướng dẫn	instructor	/ˌɪnˈstrəktɝ/
+education-038	intermediate	adj	trung cấp	intermediate	/ˌɪnɝˈmidiɪt/
+education-039	IT	n	môn Công nghệ Thông tin	it	/ˌaɪˈti/
+education-040	know	v	hiểu biết	know	/ˈnoʊ/
+education-041	laboratory	n	phòng thí nghiệm	laboratory	/ˈlæbrəˌtɔri/
+education-042	lab	n	phòng thí nghiệm	laboratory	/ˈlæb/
+education-043	language	n	ngôn ngữ	language	/ˈlæŋɡwədʒ/
+education-044	learn	v	học, học hỏi	learn	/ˈlɝn/
+education-045	lesson	n	bài học	lesson	/ˈlɛsən/
+education-046	level	n	cấp độ	level	/ˈlɛvəl/
+education-047	library	n	thư viện	library	/ˈlaɪbrɛˌri/
+education-048	mark	n	điểm số	mark	/ˈmɑrk/
+education-049	mathematics	n	toán học	mathematics	/ˌmæθəˈmætɪks/
+education-050	math	n	môn Toán	mathematics	/ˈmæθ/
+education-051	maths	n	môn Toán	mathematics	/ˈmæθs/
+education-052	music	n	môn Âm nhạc	music	/ˈmjuzɪk/
+education-053	note	n & v	ghi chép	note	/ˈnoʊt/
+education-054	notice board	n	bảng thông báo	notice-board	/ˈnoʊtəs ˈbɔrd/
+education-055	pencil case	n	hộp bút	pencil-case	/ˈpɛnsəl ˈkeɪs/
+education-056	photography	n	nhiếp ảnh	photography	/fəˈtɑɡrəfi/
+education-057	physics	n	môn Vật lí	physics	/ˈfɪzɪks/
+education-058	practice	n	sự luyện tập	practice	/ˈpræktɪs/
+education-059	practise	v	luyện tập	practice	/ˈpræktɪs/
+education-060	primary school	n	trường tiểu học	primary-school	/ˈpraɪˌmɛri ˈskul/
+education-061	project	n	đồ án, dự án	project	/ˈprɑdʒɛkt/
+education-062	pupil	n	học trò	pupil	/ˈpjupəl/
+education-063	qualification	n	bằng cấp/năng lực, chuyên môn	qualification	/ˌkwɑləfəˈkeɪʃən/
+education-064	read	v	đọc	read	/ˈrid/
+education-065	register	v	đăng kí	register	/ˈrɛdʒɪstɝ/
+education-066	remember	v	ghi nhớ	remember	/riˈmɛmbɝ/
+education-067	research	n & v	nghiên cứu	research	/ˈrisɝtʃ/
+education-068	rubber	n	tẩy, gôm	rubber	/ˈrəbɝ/
+education-069	ruler	n	thước kẻ	ruler	/ˈrulɝ/
+education-070	school	n	trường học	school	/ˈskul/
+education-071	science	n	môn Khoa học	science	/ˈsaɪəns/
+education-072	secondary school	n	trường trung học	secondary-school	/ˈsɛkənˌdɛri ˈskul/
+education-073	student	n	học sinh, sinh viên	student	/ˈstudənt/
+education-074	study	n	bài nghiên cứu	study-n	/ˈstədi/
+education-075	study	v	học tập, nghiên cứu	study-v	/ˈstədi/
+education-076	subject	n	môn học	subject	/ˈsʌbdʒɪkt/
+education-077	teach	v	dạy học	teach	/ˈtitʃ/
+education-078	teacher	n	giáo viên	teacher	/ˈtitʃɝ/
+education-079	technology	n	công nghệ	technology	/tɛkˈnɑlədʒi/
+education-080	term	n	học kì	term	/ˈtɝm/
+education-081	test	n & v	bài kiểm tra; kiểm tra	test	/ˈtɛst/
+education-082	university	n	đại học	university	/ˌjunəˈvɝsəti/

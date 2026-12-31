@@ -6,5 +6,11 @@ function normalizeAnswer(text: string) {
 export function checkAnswer(word: string, answer: string) {
   const guess = normalizeAnswer(answer);
   if (!guess) return 'empty';
-  return word.split('/').some(option => normalizeAnswer(option) === guess) ? 'correct' : 'incorrect';
+  // Speech engines can return “A M” or “AM” for a.m. Keep the verb “am” distinct.
+  const timeGuess = guess.replace(/^([ap])\.? ?m\.?$/u, '$1.m.');
+  const matches = word.split('/').some(option => {
+    const expected = normalizeAnswer(option);
+    return expected === guess || expected === timeGuess;
+  });
+  return matches ? 'correct' : 'incorrect';
 }

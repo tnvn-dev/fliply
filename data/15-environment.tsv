@@ -1,0 +1,60 @@
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+environment-001	acid rain	n	mưa axit	acid-rain	/ˈæsəd ˈreɪn/
+environment-002	average temperature	n	nhiệt độ trung bình	average-temperature	/ˈævɝɪdʒ ˈtɛmpɝətʃɝ/
+environment-003	biodiversity	n	đa dạng sinh học	biodiversity	/ˌbaɪoʊdaɪˈvɝsəti/
+environment-004	bottle bank	n	thùng chứa vỏ chai	bottle-bank	/ˈbɑtəl ˈbæŋk/
+environment-005	carbon footprint	n	dấu chân carbon	carbon-footprint	/ˈkɑrbən ˈfʊtˌprɪnt/
+environment-006	catastrophe	n	thảm họa	catastrophe	/kəˈtæstrəfi/
+environment-007	climate change	n	biến đổi khí hậu	climate-change	/ˈklaɪmət ˈtʃeɪndʒ/
+environment-008	compost	n	phân hữu cơ	compost	/ˈkɑmpoʊst/
+environment-009	conservation	n	sự bảo tồn	conservation	/ˌkɑnsɝˈveɪʃən/
+environment-010	consume	v	tiêu thụ	consume	/kənˈsum/
+environment-011	contaminate	v	làm ô nhiễm, làm nhiễm độc	contaminate	/kənˈtæməˌneɪt/
+environment-012	cut down on	phr v	giảm thiểu	cut-down-on	/ˈkət ˈdaʊn ˈɑn/
+environment-013	deforestation	n	sự tàn phá rừng	deforestation	/dɪˌfɔrɪˈsteɪʃən/
+environment-014	degrade	v	làm suy thoái	degrade	/dɪˈɡreɪd/
+environment-015	ecosystem	n	hệ sinh thái	ecosystem	/ˈikoʊˌsɪstəm/
+environment-016	endangered	adj	có nguy cơ bị tuyệt chủng	endangered	/ɛnˈdeɪndʒɝd/
+environment-017	energy	n	năng lượng	energy	/ˈɛnɝdʒi/
+environment-018	energy-efficient	adj	tiết kiệm năng lượng	energy-efficient	/ˈɛnərdʒi ɪˈfɪʃənt/
+environment-019	environment	n	môi trường	environment	/ɪnˈvaɪrənmənt/
+environment-020	environmentally friendly	adj	thân thiện với môi trường	environmentally-friendly	/ɪnˌvaɪrənˈmɛntəli ˈfrɛndli/
+environment-021	erosion	n	xói mòn đất	erosion	/ɪˈroʊʒən/
+environment-022	excessive	adj	quá mức	excessive	/ɪkˈsɛsɪv/
+environment-023	exploit	v	khai thác	exploit	/ɪkˈsplɔɪt/
+environment-024	extinct	adj	tuyệt chủng	extinct	/ɪkˈstɪŋkt/
+environment-025	fossil fuel	n	nhiên liệu hóa thạch	fossil-fuel	/ˈfɑsəl ˈfjuəl/
+environment-026	gas emission	n	khí thải	gas-emission	/ˈɡæs ɪˈmɪʃən/
+environment-027	gas	n	xăng	petrol	/ˈɡæs/
+environment-028	petrol	n	xăng	petrol	/ˈpɛtroʊl/
+environment-029	global warming	n	sự nóng lên toàn cầu	global-warming	/ˈɡloʊbəl ˈwɔrmɪŋ/
+environment-030	greenhouse gas	n	khí nhà kính	greenhouse-gas	/ˈɡrinˌhaʊs ˈɡæs/
+environment-031	habitat	n	môi trường sống	habitat	/ˈhæbəˌtæt/
+environment-032	litter	v	xả rác	litter	/ˈlɪtɝ/
+environment-033	natural resources	n	tài nguyên thiên nhiên	natural-resources	/ˈnætʃɝəl ˈrisɔrsɪz/
+environment-034	nature	n	thiên nhiên	nature	/ˈneɪtʃɝ/
+environment-035	oxygen	n	khí oxy	oxygen	/ˈɑksədʒən/
+environment-036	ozone layer	n	tầng ozon	ozone-layer	/ˈoʊˌzoʊn ˈleɪɝ/
+environment-037	paper	n	giấy	paper	/ˈpeɪpɝ/
+environment-038	pollution	n	sự ô nhiễm	pollution	/pəˈluʃən/
+environment-039	prohibit	v	ngăn cấm	prohibit	/proʊˈhɪbət/
+environment-040	protect	v	bảo vệ	protect	/prəˈtɛkt/
+environment-041	public transport	n	phương tiện công cộng	public-transport	/ˈpəblɪk ˈtrænspɔrt/
+environment-042	rainforest	n	rừng mưa nhiệt đới	rainforest	/ˈraɪnˌfɔrəst/
+environment-043	recycle	v	tái chế	recycle	/riˈsaɪkəl/
+environment-044	reduce	v	giảm thiểu	reduce	/rəˈdus/
+environment-045	renewable	adj	có thể tái tạo	renewable	/riˈnuəbəl/
+environment-046	reuse	v	tái sử dụng	reuse	/riˈjuz/
+environment-047	rubbish	n	rác	rubbish	/ˈrəbɪʃ/
+environment-048	rubbish bin	n	thùng rác	rubbish-bin	/ˈrəbɪʃ ˈbɪn/
+environment-049	sea level	n	mực nước biển	sea-level	/ˈsi ˈlɛvəl/
+environment-050	solar energy	n	năng lượng mặt trời	solar-energy	/ˈsoʊlɝ ˈɛnɝdʒi/
+environment-051	species	n	loài	species	/ˈspiʃiz/
+environment-052	tin	n	hộp thiếc	tin	/ˈtɪn/
+environment-053	threaten	v	đe dọa	threaten	/ˈθrɛtən/
+environment-054	traffic jam	n	kẹt xe	traffic-jam	/ˈtræfɪk ˈdʒæm/
+environment-055	use up	phr v	dùng cho cạn kiệt	use-up	/ˈjuz ˈʌp/
+environment-056	volunteer	n	tình nguyện viên	volunteer	/ˌvɑlənˈtɪr/
+environment-057	waste	n & v	chất thải; gây lãng phí	waste	/ˈweɪst/
+environment-058	wildlife	n	đời sống hoang dã	wildlife	/ˈwaɪldˌlaɪf/
+environment-059	wind energy	n	năng lượng gió	wind-energy	/ˈwɪnd ˈɛnɝdʒi/

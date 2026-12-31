@@ -20,9 +20,22 @@ function getRows(file: string) {
   return parseTsv(files[`../../../data/${file}`] ?? '');
 }
 
-const covers: Record<string, string> = {
-  appliances: 'kitchen', 'family-and-friends': 'friends', 'places-and-buildings': 'city',
-};
+function getLink(url: string) {
+  return /^https?:\/\//i.test(url) ? url : undefined;
+}
+
+function readPhoto(imageId: string, row: Record<string, string>): Photo {
+  return {
+    id: imageId, url: import.meta.env.BASE_URL + row.file,
+    descriptions: { vi: row.alt_vi, en: row.alt_en },
+    source: getLink(row.source), author: row.author, license: row.license,
+    licenseUrl: getLink(row.license_url), changes: row.changes,
+  };
+}
+
+export const coversByTopicId = new Map(getRows('covers.tsv').map(row => [
+  row.topic_id, readPhoto(`cover-${row.topic_id}`, row),
+]));
 
 export const catalog: Deck[] = getRows('topics.tsv').map(topic => ({
   id: topic.id,
@@ -30,7 +43,7 @@ export const catalog: Deck[] = getRows('topics.tsv').map(topic => ({
   names: Object.fromEntries(Object.entries(topic)
     .filter(([key]) => key.startsWith('name_'))
     .map(([key, value]) => [key.slice(5), value])),
-  cover: covers[topic.id] ? `${import.meta.env.BASE_URL}covers/${covers[topic.id]}.webp` : undefined,
+  cover: coversByTopicId.get(topic.id)?.url,
   cards: getRows(topic.file).map(row => ({
     id: row.id, word: row.word, ipa: row.ipa, meaningVi: row.meaning_vi,
     partOfSpeech: row.part_of_speech, imageId: row.image_id,
@@ -49,13 +62,4 @@ export function audioKey(word: string) {
 const audioFiles = new Map(getRows('audio.tsv').map(row => [row.word_key, row.file]));
 export const audioByKey = new Map([...audioFiles].map(([key, file]) => [key, import.meta.env.BASE_URL + file]));
 
-function getLink(url: string) {
-  return /^https?:\/\//i.test(url) ? url : undefined;
-}
-
-export const photos: Photo[] = getRows('images.tsv').map(row => ({
-  id: row.image_id, url: import.meta.env.BASE_URL + row.file,
-  descriptions: { vi: row.alt_vi, en: row.alt_en },
-  source: getLink(row.source), author: row.author, license: row.license,
-  licenseUrl: getLink(row.license_url), changes: row.changes,
-}));
+export const photos = getRows('images.tsv').map(row => readPhoto(row.image_id, row));

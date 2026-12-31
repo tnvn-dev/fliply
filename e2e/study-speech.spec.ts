@@ -102,3 +102,27 @@ test('explain unsupported browsers and keep the mic disabled', async ({ page }) 
   await press(page, 'Nhập');
   await expect(page.getByRole('textbox')).toBeVisible();
 });
+
+test('accept a spoken time abbreviation and localize the photograph credit', async ({ page }) => {
+  await mockSpeechRecognition(page, [{ transcript: 'P.M.' }, { transcript: 'A M' }]);
+  await page.goto('/');
+  await press(page, 'Học bộ Thời gian');
+  await press(page, 'Nói');
+  await press(page, 'Mic');
+  await expect(page.getByRole('alert')).toContainText('Chưa đúng');
+  await press(page, 'Mic');
+  await expect(page.locator('.answer h2')).toHaveText('a.m.');
+  await press(page, 'Thông tin ảnh');
+  const credit = page.locator('.attribution');
+  const source = 'https://www.flickr.com/photos/mujitra/2856118184';
+  await expect(credit).toContainText('MIKI Yoshihito');
+  await expect(credit.getByRole('link', { name: 'Nguồn' })).toHaveAttribute('href', source);
+  await expect(credit.getByRole('link', { name: 'CC BY 2.0' }))
+    .toHaveAttribute('href', 'https://creativecommons.org/licenses/by/2.0/');
+  await expect(credit).toContainText('Đã cắt khung và nén sang WebP.');
+  await checkLayout(page);
+  await page.locator('header select').selectOption('en');
+  await expect(credit.getByRole('link', { name: 'Source' })).toHaveAttribute('href', source);
+  await expect(credit).toContainText('Cropped and converted to WebP.');
+  await checkLayout(page);
+});

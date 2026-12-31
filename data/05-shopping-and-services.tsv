@@ -1,0 +1,57 @@
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+shopping-and-services-001	advertisement	n	quảng cáo	advertisement	/ˌædvərˈtaɪzmənt/
+shopping-and-services-002	assistant	n	trợ lí	assistant	/əˈsɪstənt/
+shopping-and-services-003	bill	n	hoá đơn	bill	/ˈbɪl/
+shopping-and-services-004	buy	v	mua	buy	/ˈbaɪ/
+shopping-and-services-005	cash	n	tiền mặt	cash	/ˈkæʃ/
+shopping-and-services-006	cent	n	đồng 1 xu (giá bằng 1% của 1 đô la)	cent	/ˈsɛnt/
+shopping-and-services-007	penny	n	đồng 1 xu (giá bằng 1% của 1 đô la)	cent	/ˈpɛni/
+shopping-and-services-008	change	n	tiền thối	change	/ˈtʃeɪndʒ/
+shopping-and-services-009	cheap	adj	rẻ	cheap	/ˈtʃip/
+shopping-and-services-010	check	n	tấm séc	check-payment	/ˈtʃɛk/
+shopping-and-services-011	cheque	n	tấm séc	check-payment	/ˈtʃɛk/
+shopping-and-services-012	close	v	đóng cửa	close	/ˈkloʊz/
+shopping-and-services-013	clothes	n	quần áo	clothes	/ˈkloʊðz/
+shopping-and-services-014	coin	n	đồng xu	coin	/ˈkɔɪn/
+shopping-and-services-015	consumer	n	người tiêu dùng	consumer	/kənˈsumɝ/
+shopping-and-services-016	cost	n	giá trị, chi phí	cost	/ˈkɑst/
+shopping-and-services-017	cost	v	có giá (tiền)	cost	/ˈkɑst/
+shopping-and-services-018	credit card	n	thẻ tín dụng	credit-card	/ˈkrɛdɪt ˈkɑrd/
+shopping-and-services-019	customer	n	khách hàng	customer	/ˈkəstəmɝ/
+shopping-and-services-020	department store	n	cửa hàng bách hoá	department-store	/dɪˈpɑrtmənt ˈstɔr/
+shopping-and-services-021	dollar	n	đồng đô-la	dollar	/ˈdɑlɝ/
+shopping-and-services-022	euro	n	đồng euro	euro	/ˈjuroʊ/
+shopping-and-services-023	expensive	adj	đắt, mắc tiền	expensive	/ɪkˈspɛnsɪv/
+shopping-and-services-024	for sale	phrase	để bán	for-sale	/ˈfɔr ˈseɪl/
+shopping-and-services-025	on sale	phrase	(hàng) giảm giá	on-sale	/ˈɑn ˈseɪl/
+shopping-and-services-026	open	v	mở cửa	open	/ˈoʊpən/
+shopping-and-services-027	order	v	đặt, gọi (đồ ăn/uống)	order-v	/ˈɔrdɝ/
+shopping-and-services-028	order	n	đơn đặt hàng	order-n	/ˈɔrdɝ/
+shopping-and-services-029	pay	v	trả tiền	pay	/ˈpeɪ/
+shopping-and-services-030	pound	n	đồng bảng Anh	pound	/ˈpaʊnd/
+shopping-and-services-031	price	n	giá	price	/ˈpraɪs/
+shopping-and-services-032	purchase	v	mua	purchase	/ˈpɝtʃəs/
+shopping-and-services-033	receipt	n	hoá đơn	receipt	/rɪˈsit/
+shopping-and-services-034	release	v	tung ra (mặt hàng)	release	/riˈlis/
+shopping-and-services-035	rent	v	cho thuê	rent-out	/ˈrɛnt/
+shopping-and-services-036	sell	v	bán	sell	/ˈsɛl/
+shopping-and-services-037	shop	n	cửa hàng	shop	/ˈʃɑp/
+shopping-and-services-038	store	n	cửa hàng	shop	/ˈstɔr/
+shopping-and-services-039	shop assistant	n	trợ lí/nhân viên bán hàng	shop-assistant	/ˈʃɑp əˈsɪstənt/
+shopping-and-services-040	shopping	n	việc mua sắm	shopping	/ˈʃɑpɪŋ/
+shopping-and-services-041	spend	n	khoản chi	spend	/ˈspɛnd/
+shopping-and-services-042	spend	v	chi tiêu, sử dụng	spend	/ˈspɛnd/
+shopping-and-services-043	try on	phr v	thử (đồ)	try-on	/ˈtraɪ ˈɑn/
+shopping-and-services-044	amusement park	n	công viên giải trí	amusement-park	/əmˈjuzmənt ˈpɑrk/
+shopping-and-services-045	bank	n	ngân hàng	bank	/ˈbæŋk/
+shopping-and-services-046	café	n	quán cà phê	cafe	/kæˈfeɪ/
+shopping-and-services-047	cinema	n	rạp chiếu phim	cinema	/ˈsɪnəmə/
+shopping-and-services-048	dentist's	n	phòng khám nha khoa	dentists	/ˈdɛntɪsts/
+shopping-and-services-049	hairdresser's	n	tiệm làm tóc	hairdressers	/ˈhɛrˌdrɛsərz/
+shopping-and-services-050	museum	n	bảo tàng	museum	/mjuˈziəm/
+shopping-and-services-051	playground	n	sân chơi	playground	/ˈpleɪˌɡraʊnd/
+shopping-and-services-052	post office	n	bưu điện	post-office	/ˈpoʊst ˈɔfɪs/
+shopping-and-services-053	swimming pool	n	hồ bơi	swimming-pool	/ˈswɪmɪŋ ˈpul/
+shopping-and-services-054	theater	n	rạp hát	theater	/ˈθiətɝ/
+shopping-and-services-055	water park	n	công viên nước	water-park	/ˈwɔtɝ ˈpɑrk/
+shopping-and-services-056	zoo	n	sở thú	zoo	/ˈzu/

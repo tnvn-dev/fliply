@@ -1,4 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+
+function countTsvRows(file: string) {
+  return readFileSync(`data/${file}`, 'utf8').split(/\r?\n/).filter(line => line.trim()).length - 1;
+}
+
+export const bundledDeckCount = countTsvRows('topics.tsv');
+export const applianceCardCount = countTsvRows('01-appliances.tsv');
 
 export async function press(page: Page, name: string, role: 'button' | 'link' = 'button') {
   const control = page.getByRole(role, { name, exact: true });

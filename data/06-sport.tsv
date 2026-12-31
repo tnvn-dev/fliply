@@ -1,0 +1,63 @@
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+sport-001	ball	n	quả bóng	ball	/ˈbɔl/
+sport-002	baseball	n	bóng chày	baseball	/ˈbeɪsˌbɔl/
+sport-003	basketball	n	bóng rổ	basketball	/ˈbæskətˌbɔl/
+sport-004	beach	n	bãi biển	beach	/ˈbitʃ/
+sport-005	bicycle	n	xe đạp	bicycle	/ˈbaɪsɪkəl/
+sport-006	bike	n	xe đạp	bicycle	/ˈbaɪk/
+sport-007	boat	n	con thuyền	boat	/ˈboʊt/
+sport-008	catch	v	bắt được	catch	/ˈkætʃ/
+sport-009	climb	v	trèo lên, leo lên	climb	/ˈklaɪm/
+sport-010	club	n	câu lạc bộ	club	/ˈkləb/
+sport-011	coach	n	huấn luyện viên	coach	/ˈkoʊtʃ/
+sport-012	competition	n	cuộc thi đấu	competition	/ˌkɑmpəˈtɪʃən/
+sport-013	cycle	v	lái xe đạp	cycle	/ˈsaɪkəl/
+sport-014	enter a competition	v	tham gia (một cuộc thi)	enter-a-competition	/ˈɛntər ə ˌkɑmpəˈtɪʃən/
+sport-015	fishing	n	câu cá	fishing	/ˈfɪʃɪŋ/
+sport-016	football	n	môn bóng đá (Anh-Anh)	football	/ˈfʊtˌbɔl/
+sport-017	American football	n	môn bóng bầu dục Mỹ (Anh-Mỹ)	american-football	/əˈmɛrəkən ˈfʊtˌbɔl/
+sport-018	game	n	trò chơi	game	/ˈɡeɪm/
+sport-019	golf	n	môn đánh gôn	golf	/ˈɡɑlf/
+sport-020	hockey	n	khúc côn cầu	hockey	/ˈhɑki/
+sport-021	member	n	thành viên	member	/ˈmɛmbɝ/
+sport-022	play	v	chơi trò chơi	play-game	/ˈpleɪ/
+sport-023	player	n	người chơi, cầu thủ	player	/ˈpleɪɝ/
+sport-024	pool	n	hồ bơi	swimming-pool	/ˈpul/
+sport-025	practice	n	sự thực hành	practice	/ˈpræktɪs/
+sport-026	practise	v	tập luyện	practice	/ˈpræktɪs/
+sport-027	prize	n	giải thưởng	prize	/ˈpraɪz/
+sport-028	race	n	cuộc đua, cuộc thi đấu	race	/ˈreɪs/
+sport-029	racket	n	cái vợt	racket	/ˈrækɪt/
+sport-030	rest	n	sự nghỉ ngơi	rest	/ˈrɛst/
+sport-031	rest	v	nghỉ ngơi	rest	/ˈrɛst/
+sport-032	ride	n	chuyến đi (trên một phương tiện/con vật)	ride	/ˈraɪd/
+sport-033	ride	v	cưỡi, lái	ride	/ˈraɪd/
+sport-034	run	v	chạy	child	/ˈrən/
+sport-035	sailing	n	đi thuyền buồm	sailing	/ˈseɪlɪŋ/
+sport-036	skate	v	trượt	skate	/ˈskeɪt/
+sport-037	skateboard	n	ván trượt	skateboard	/ˈskeɪtˌbɔrd/
+sport-038	ski	v	trượt tuyết	ski	/ˈski/
+sport-039	skiing	n	môn trượt tuyết	ski	/ˈskiɪŋ/
+sport-040	snowboard	n	ván trượt tuyết	snowboard	/ˈsnoʊˌbɔrd/
+sport-041	snowboarding	n	môn trượt tuyết bằng ván	snowboarding	/ˈsnoʊˌbɔrdɪŋ/
+sport-042	soccer	n	môn bóng đá (Anh-Mỹ)	football	/ˈsɑkɝ/
+sport-043	sports center	n	trung tâm thể thao	sports-center	/ˈspɔrts ˈsɛntər/
+sport-044	stadium	n	sân vận động	stadium	/ˈsteɪdiəm/
+sport-045	surfboard	n	ván lướt sóng	surfboard	/ˈsɝfˌbɔrd/
+sport-046	surfboarding	n	môn lướt ván	surfboarding	/ˈsɝfˌbɔrdɪŋ/
+sport-047	swim	v	bơi lội	swim	/ˈswɪm/
+sport-048	swimming	n	môn bơi lội	swim	/ˈswɪmɪŋ/
+sport-049	table tennis	n	bóng bàn	table-tennis	/ˈteɪbəl ˈtɛnɪs/
+sport-050	team	n	đội	team	/ˈtim/
+sport-051	tennis	n	quần vợt	tennis	/ˈtɛnɪs/
+sport-052	tennis player	n	người chơi quần vợt	tennis-player	/ˈtɛnɪs ˈpleɪɝ/
+sport-053	throw	v	ném, quăng	throw	/ˈθroʊ/
+sport-054	trainers	n	giày thể thao	trainers	/ˈtreɪnɝz/
+sport-055	versus	prep	đối đầu với	versus	/ˈvɝsəs/
+sport-056	vs	prep	đối đầu với	versus	/ˈvɝsəs/
+sport-057	victory	n	sự chiến thắng	victory	/ˈvɪktɝi/
+sport-058	volleyball	n	bóng chuyền	volleyball	/ˈvɑliˌbɔl/
+sport-059	walk	v	đi bộ	walk	/ˈwɑk/
+sport-060	watch	v	xem, theo dõi	watch-game	/ˈwɑtʃ/
+sport-061	win	v	giành chiến thắng	win	/ˈwɪn/
+sport-062	winner	n	người chiến thắng	winner	/ˈwɪnɝ/

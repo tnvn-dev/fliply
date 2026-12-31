@@ -17,12 +17,13 @@ describe('answer matching', () => {
     ['air conditioner', '  AIR   Conditioner '], ['MP3 player', 'mp3 player'], ['television/TV', 'tv'],
     ['fridge/refrigerator', 'fridge'], ['fridge/refrigerator', 'refrigerator'], ['dad/daddy', 'daddy'],
     ['granddad/grandad', 'grandad'], ['pen-friend', 'Pen friend'], ["newsagent's", 'newsagent’s'],
-    ["newsagent's", 'newsagents'],
+    ["newsagent's", 'newsagents'], ['a.m.', 'AM'], ['p.m.', 'p.m.'], ['p.m.', 'P. M.'],
   ])('accepts %s when entered as %s', (word, answer) => {
     expect(checkAnswer(word, answer)).toBe('correct');
   });
 
   it.each([
+    ['a.m.', 'PM'], ['am', 'a.m.'], ['PC', 'P C'],
     ['man', 'men'], ['woman', 'women'], ['bus stop', 'bus station'], ['MP3 player', 'mp player'],
     ['TV/television', 'tele'], ['iron', 'irons'], ['gas cooker', 'gas stove'], ['dad/daddy', '/'],
   ])('does not give credit for %s when entered as %s', (word, answer) => {

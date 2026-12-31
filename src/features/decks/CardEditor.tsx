@@ -12,7 +12,10 @@ import { saveCard } from './library';
 import './editor.css';
 
 interface Selection { imageId: string; blob?: Blob }
-const PARTS_OF_SPEECH = ['n', 'adj', 'v', 'adv', 'phrase', 'other'];
+const PARTS_OF_SPEECH = [
+  'n', 'adj', 'v', 'adv', 'phrase', 'prep', 'phr v',
+  'adj & adv', 'adj & n', 'adj & v', 'adv & n', 'n & v', 'v & n', 'other',
+];
 const PHOTO_PAGE_SIZE = 12;
 
 function Gallery({ onSelect }: { onSelect: (id: string) => void }) {

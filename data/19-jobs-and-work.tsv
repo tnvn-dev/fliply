@@ -1,0 +1,85 @@
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+jobs-and-work-001	actor	n	diễn viên	actor	/ˈæktɝ/
+jobs-and-work-002	actress	n	diễn viên	actress	/ˈæktrəs/
+jobs-and-work-003	apply	v	ứng tuyển	apply	/əˈplaɪ/
+jobs-and-work-004	architect	n	kiến trúc sư	architect	/ˈɑrkəˌtɛkt/
+jobs-and-work-005	assistant	n	trợ lí	assistant	/əˈsɪstənt/
+jobs-and-work-006	athlete	n	vận động viên	athlete	/ˈæθˌlit/
+jobs-and-work-007	babysitter	n	người trông trẻ	babysitter	/ˈbeɪbiˌsɪtɝ/
+jobs-and-work-008	banker	n	nhân viên ngân hàng	banker	/ˈbæŋkɝ/
+jobs-and-work-009	boss	n	ông chủ	boss	/ˈbɑs/
+jobs-and-work-010	break	n	giờ nghỉ giải lao	break	/ˈbreɪk/
+jobs-and-work-011	businessman	n	doanh nhân	businessman	/ˈbɪznəsˌmæn/
+jobs-and-work-012	businesswoman	n	doanh nhân	businesswoman	/ˈbɪznɪˌswʊmən/
+jobs-and-work-013	candidate	n	ứng viên	candidate	/ˈkændədeɪt/
+jobs-and-work-014	captain	n	thuyền trưởng	captain	/ˈkæptən/
+jobs-and-work-015	career	n	sự nghiệp	career	/kɝˈɪr/
+jobs-and-work-016	chemist	n	dược sĩ	chemist	/ˈkɛmɪst/
+jobs-and-work-017	colleague	n	đồng nghiệp	colleague	/ˈkɑliɡ/
+jobs-and-work-018	company	n	công ty	company	/ˈkəmpəˌni/
+jobs-and-work-019	conference	n	hội thảo	conference	/ˈkɑnfɝəns/
+jobs-and-work-020	contract	n	hợp đồng	contract	/ˈkɑnˌtrækt/
+jobs-and-work-021	cook	n	đầu bếp	chef	/ˈkʊk/
+jobs-and-work-022	crew	n	thủy thủ đoàn	crew	/ˈkru/
+jobs-and-work-023	customs officer	n	nhân viên hải quan	customs-officer	/ˈkəstəmz ˈɔfəsɝ/
+jobs-and-work-024	curriculum vitae	n	sơ yếu lí lịch	curriculum-vitae	/kəˌrɪkjələm ˈvitaɪ/
+jobs-and-work-025	CV	n	sơ yếu lí lịch	curriculum-vitae	/ˌsiˈvi/
+jobs-and-work-026	dancer	n	vũ công	dancer	/ˈdænsɝ/
+jobs-and-work-027	dentist	n	nha sĩ	dentist	/ˈdɛntɪst/
+jobs-and-work-028	department	n	bộ phận, phòng, ban	department	/dɪˈpɑrtmənt/
+jobs-and-work-029	designer	n	nhà thiết kế	designer	/dɪˈzaɪnɝ/
+jobs-and-work-030	detective	n	thám tử	detective	/dɪˈtɛktɪv/
+jobs-and-work-031	director	n	giám đốc	director	/daɪˈrɛktɝ/
+jobs-and-work-032	doctor	n	bác sĩ	doctor	/ˈdɑktɝ/
+jobs-and-work-033	earn	v	kiếm (tiền)	earn	/ˈɝn/
+jobs-and-work-034	employ	v	tuyển dụng	employ	/ɛmˈplɔɪ/
+jobs-and-work-035	employee	n	người lao động	employee	/ɛmˈplɔɪi/
+jobs-and-work-036	employer	n	nhà tuyển dụng	employer	/ɛmˈplɔɪɝ/
+jobs-and-work-037	engineer	n	kĩ sư	engineer	/ˌɛndʒəˈnɪr/
+jobs-and-work-038	explorer	n	nhà thám hiểm	explorer	/ɪksˈplɔrɝ/
+jobs-and-work-039	factory	n	nhà máy	factory	/ˈfæktɝi/
+jobs-and-work-040	farmer	n	nông dân	farmer	/ˈfɑrmɝ/
+jobs-and-work-041	housewife	n	người nội trợ	housewife	/ˈhaʊˌswaɪf/
+jobs-and-work-042	instructor	n	người hướng dẫn	instructor	/ˌɪnˈstrəktɝ/
+jobs-and-work-043	journalist	n	nhà báo	journalist	/ˈdʒɝnələst/
+jobs-and-work-044	judge	n	thẩm phán	judge	/ˈdʒədʒ/
+jobs-and-work-045	lawyer	n	luật sư	lawyer	/ˈlɔɪɝ/
+jobs-and-work-046	lecturer	n	giảng viên	lecturer	/ˈlɛktʃərɚ/
+jobs-and-work-047	librarian	n	thủ thư	librarian	/laɪˈbrɛˌriən/
+jobs-and-work-048	manager	n	quản lí	manager	/ˈmænədʒɝ/
+jobs-and-work-049	mechanic	n	thợ máy	mechanic	/məˈkænɪk/
+jobs-and-work-050	meeting	n	cuộc họp	meeting	/ˈmitɪŋ/
+jobs-and-work-051	model	n	người mẫu	model	/ˈmɑdəl/
+jobs-and-work-052	nurse	n	y tá	nurse	/ˈnɝs/
+jobs-and-work-053	occupation	n	nghề nghiệp	occupation	/ˌɑkjəˈpeɪʃən/
+jobs-and-work-054	office	n	văn phòng	office	/ˈɔfɪs/
+jobs-and-work-055	out of work	phrase	thất nghiệp	out-of-work	/ˈaʊt ˈʌv ˈwɝk/
+jobs-and-work-056	painter	n	họa sĩ	painter	/ˈpeɪntɝ/
+jobs-and-work-057	photographer	n	nhiếp ảnh gia	photographer	/fəˈtɑɡrəfɝ/
+jobs-and-work-058	pilot	n	phi công	pilot	/ˈpaɪlət/
+jobs-and-work-059	police officer	n	cảnh sát	police-officer	/pəˈlis ˈɔfəsɝ/
+jobs-and-work-060	politician	n	chính trị gia	politician	/ˌpɑləˈtɪʃən/
+jobs-and-work-061	president	n	tổng thống/chủ tịch	president	/ˈprɛzəˌdɛnt/
+jobs-and-work-062	professional	adj	chuyên nghiệp	professional	/prəˈfɛʃənəl/
+jobs-and-work-063	professor	n	giáo sư	professor	/prəˈfɛsɝ/
+jobs-and-work-064	computer programmer	n	lập trình viên	computer-programmer	/kəmˈpjutɝ ˈproʊˌɡræmɝ/
+jobs-and-work-065	programmer	n	lập trình viên	computer-programmer	/ˈproʊˌɡræmɝ/
+jobs-and-work-066	qualification	n	bằng cấp	qualification	/ˌkwɑləfəˈkeɪʃən/
+jobs-and-work-067	quit	v	nghỉ việc	quit	/ˈkwɪt/
+jobs-and-work-068	reporter	n	phóng viên	reporter	/rɪˈpɔrtɝ/
+jobs-and-work-069	retire	v	nghỉ hưu	retire	/ˌriˈtaɪɝ/
+jobs-and-work-070	salary	n	tiền lương	salary	/ˈsælɝi/
+jobs-and-work-071	scientist	n	nhà khoa học	scientist	/ˈsaɪəntɪst/
+jobs-and-work-072	secretary	n	thư kí	secretary	/ˈsɛkrəˌtɛri/
+jobs-and-work-073	security guard	n	bảo vệ	security-guard	/sɪkˈjʊrəti ˈɡɑrd/
+jobs-and-work-074	singer	n	ca sĩ	singer	/ˈsɪŋɝ/
+jobs-and-work-075	soldier	n	người lính	soldier	/ˈsoʊldʒɝ/
+jobs-and-work-076	staff	n	nhân viên	staff	/ˈstæf/
+jobs-and-work-077	student	n	học sinh/sinh viên	student	/ˈstudənt/
+jobs-and-work-078	teacher	n	giáo viên	teacher	/ˈtitʃɝ/
+jobs-and-work-079	tour guide	n	hướng dẫn viên du lịch	tour-guide	/ˈtʊr ˈɡaɪd/
+jobs-and-work-080	unemployed	adj	thất nghiệp	unemployed	/ˌʌnɛmˈplɔɪd/
+jobs-and-work-081	uniform	n	đồng phục	uniform	/ˈjunəˌfɔrm/
+jobs-and-work-082	wage	n	tiền công	wage	/ˈweɪdʒ/
+jobs-and-work-083	wages	n	tiền công	wage	/ˈweɪdʒɪz/
+jobs-and-work-084	worker	n	người lao động	worker	/ˈwɝkɝ/

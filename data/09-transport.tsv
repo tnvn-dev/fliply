@@ -1,0 +1,56 @@
+﻿id	word	part_of_speech	meaning_vi	image_id	ipa
+transport-001	aeroplane	n	máy bay	plane	/ˈɛrəˌpleɪn/
+transport-002	airport	n	sân bay	airport	/ˈɛrˌpɔrt/
+transport-003	ambulance	n	xe cứu thương	ambulance	/ˈæmbjələns/
+transport-004	boat	n	con thuyền	boat	/ˈboʊt/
+transport-005	brake	n	phanh xe, cái phanh	brake	/ˈbreɪk/
+transport-006	bridge	n	cây cầu	bridge	/ˈbrɪdʒ/
+transport-007	bus	n	xe buýt	bus	/ˈbəs/
+transport-008	canal	n	con kênh	canal	/kəˈnæl/
+transport-009	car	n	xe ô tô	car	/ˈkɑr/
+transport-010	coach	n	xe khách	coach-bus	/ˈkoʊtʃ/
+transport-011	corner	n	góc đường	corner	/ˈkɔrnɝ/
+transport-012	country	n	quốc gia	country	/ˈkəntri/
+transport-013	crossing	n	việc băng qua đường	crossing	/ˈkrɔsɪŋ/
+transport-014	crossroads	n	ngã tư đường	crossroads	/ˈkrɔsˌroʊdz/
+transport-015	delay	n & v	sự trì hoãn; trì hoãn	delay	/dɪˈleɪ/
+transport-016	delayed	adj	bị trì hoãn	delayed	/dɪˈleɪd/
+transport-017	drive	v	lái xe	drive	/ˈdraɪv/
+transport-018	driver	n	tài xế	driver	/ˈdraɪvɝ/
+transport-019	driver's license	n	giấy phép lái xe	drivers-license	/ˈdraɪvərz ˈlaɪsəns/
+transport-020	engine	n	động cơ	engine	/ˈɛndʒən/
+transport-021	far	adj	xa xôi	far	/ˈfɑr/
+transport-022	ferry	n	phà	ferry	/ˈfɛri/
+transport-023	fire truck	n	xe cứu hoả	fire-truck	/ˈfaɪɝ ˈtrək/
+transport-024	flight	n	chuyến bay	flight	/ˈflaɪt/
+transport-025	helicopter	n	trực thăng	helicopter	/ˈhɛlɪˌkɑptɝ/
+transport-026	highway	n	quốc lộ	highway	/ˈhaɪˌweɪ/
+transport-027	jet	n	máy bay phản lực	jet	/ˈdʒɛt/
+transport-028	leave	v	rời khỏi	leave	/ˈliv/
+transport-029	left	prep	bên trái	left	/ˈlɛft/
+transport-030	lorry	n	xe tải (Anh-Anh)	lorry	/ˈlɔri/
+transport-031	machine	n	máy móc	machine	/məˈʃin/
+transport-032	map	n	bản đồ	map	/ˈmæp/
+transport-033	mechanic	n	thợ cơ khí, thợ máy	mechanic	/məˈkænɪk/
+transport-034	mile	n	dặm (khoảng 1,6 km)	mile	/ˈmaɪl/
+transport-035	mirror	n	gương, kính (xe)	mirror	/ˈmɪrɝ/
+transport-036	miss	v	trễ, muộn, bỏ lỡ	miss-bus	/ˈmɪs/
+transport-037	motorbike	n	xe máy	motorbike	/ˈmoʊtɝˌbaɪk/
+transport-038	motorway	n	xa lộ, cao tốc	motorway	/ˈmoʊtərˌweɪ/
+transport-039	move	v	di chuyển	move	/ˈmuv/
+transport-040	oil	n	dầu	engine-oil	/ˈɔɪl/
+transport-041	park	v	đậu (xe)	park-car	/ˈpɑrk/
+transport-042	petrol	n	xăng	petrol	/ˈpɛtroʊl/
+transport-043	petrol station	n	trạm xăng dầu	petrol-station	/ˈpɛtroʊl ˈsteɪʃən/
+transport-044	plane	n	máy bay	plane	/ˈpleɪn/
+transport-045	platform	n	sân ga	station	/ˈplætˌfɔrm/
+transport-046	police car	n	xe cảnh sát	police-car	/pəˈlis ˈkɑr/
+transport-047	right	prep	bên phải	right-direction	/ˈraɪt/
+transport-048	taxi	n	xe taxi	taxi	/ˈtæksi/
+transport-049	traffic	n	giao thông	traffic	/ˈtræfɪk/
+transport-050	traffic light	n	đèn giao thông	traffic-light	/ˈtræfɪk ˈlaɪt/
+transport-051	truck	n	xe tải (Anh-Mỹ)	truck	/ˈtrək/
+transport-052	tyre	n	vỏ xe, lốp xe	tyre	/ˈtaɪər/
+transport-053	tire	n	vỏ xe, lốp xe	tyre	/ˈtaɪər/
+transport-054	van	n	xe tải (chở hành lí, chở người)	van	/ˈvæn/
+transport-055	wheel	n	bánh xe	wheel	/ˈwil/

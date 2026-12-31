@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Ellipsis, Layers3, Play, Plus, RotateCcw, Target } from 'lucide-react';
 import { useWorkspace } from '../../app/workspace';
@@ -37,6 +38,7 @@ function DeckTile({ deck }: { deck: Deck }) {
   const { t, i18n } = useTranslation();
   const { library, start, open } = useWorkspace();
   const name = getDeckName(deck, i18n.language);
+  const [hasCoverError, setHasCoverError] = useState(false);
   const { knownCount, learnedCount } = countProgress(deck.cards, library.progressByCardId);
   const cardCount = deck.cards.length;
   const progress = `${knownCount}/${cardCount}`;
@@ -48,7 +50,9 @@ function DeckTile({ deck }: { deck: Deck }) {
   }
   return <article className="deck-tile">
     <div className="deck-cover">
-      {deck.cover ? <img src={deck.cover} alt="" /> : <Layers3 className="custom-cover" />}
+      {deck.cover && !hasCoverError
+        ? <img src={deck.cover} alt="" loading="lazy" decoding="async" onError={() => setHasCoverError(true)} />
+        : <Layers3 className="custom-cover" />}
       <span className="deck-count"><Layers3 size={15} />{t('common.cards', { count: cardCount })}</span>
     </div>
     <button className="icon deck-options" aria-label={t('common.options', { name })}

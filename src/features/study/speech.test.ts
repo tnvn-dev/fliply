@@ -25,6 +25,9 @@ describe('speech answer matching', () => {
     ['MP3 player', 'mp3 player.'],
     ['PC', 'PC'],
     ['PC', 'pc.'],
+    ['a.m.', 'A.M.'],
+    ['p.m.', 'P M'],
+    ['p.m.', 'PM.'],
     ['fridge/refrigerator', 'refrigerator'],
     ['fridge/refrigerator', 'Fridge.'],
     ['gas stove', 'gas stove?'],
@@ -43,6 +46,7 @@ describe('speech answer matching', () => {
     ['man', 'men'],
     ['MP3 player', 'mp player'],
     ['PC', 'P C'],
+    ['p.m.', 'A.M.'],
     ['fridge/refrigerator', 'freezer'],
   ])('rejects %s when heard as %s', (word, transcript) => {
     expect(checkSpeechAnswer(word, [transcript])).toBe('incorrect');

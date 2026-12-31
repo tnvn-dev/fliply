@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { checkLayout, press, setGoal } from './controls';
+import { bundledDeckCount, checkLayout, press, setGoal } from './controls';
 
 async function storedPhotoCount(page: Page) {
   return page.evaluate(async () => {
@@ -22,6 +22,38 @@ async function enterCard(page: Page, word: string, meaning: string) {
   await dialog.locator('input[name=word]').fill(word);
   await dialog.locator('input[name=meaningVi]').fill(meaning);
 }
+
+test('bundled covers load from the app and match the translated topic credits', async ({ page }) => {
+  await page.goto('/');
+  const covers = page.locator('.deck-cover img');
+  await expect(covers).toHaveCount(bundledDeckCount);
+  const sources = await covers.evaluateAll(images => images.map(image => image.getAttribute('src')));
+  expect(new Set(sources).size).toBe(bundledDeckCount);
+  for (const cover of await covers.all()) {
+    await cover.scrollIntoViewIfNeeded();
+    await cover.evaluate(image => (image as HTMLImageElement).decode());
+  }
+  await page.locator('header select').selectOption('en');
+  await expect(covers).toHaveCount(bundledDeckCount);
+  expect(await covers.evaluateAll(images => images.map(image => image.getAttribute('src')))).toEqual(sources);
+  const names = await page.locator('.deck-tile h3 a').allTextContents();
+  await press(page, 'Settings');
+  await press(page, 'Photo and pronunciation credits');
+  const credits = page.locator('.cover-credit');
+  await expect(credits.locator('strong')).toHaveText(names);
+  await expect(credits.getByRole('link', { name: 'Source', exact: true })).toHaveCount(bundledDeckCount);
+  await expect(credits.locator('a')).toHaveCount(2 * bundledDeckCount);
+});
+
+test('a broken cover falls back to the deck icon without blocking study', async ({ page }) => {
+  await page.route('**/covers/time.webp', route => route.abort());
+  await page.goto('/');
+  const tile = page.locator('.deck-tile').filter({ has: page.getByRole('link', { name: 'Mở bộ Thời gian' }) });
+  await tile.scrollIntoViewIfNeeded();
+  await expect(tile.locator('.custom-cover')).toBeVisible();
+  await press(page, 'Học bộ Thời gian');
+  await expect(page.locator('.visual img')).toBeVisible();
+});
 
 test('manage a deck, compress a photo, reuse it, and only delete the last reference', async ({ page }) => {
   const errors: string[] = [];
@@ -130,9 +162,9 @@ test('manage a deck, compress a photo, reuse it, and only delete the last refere
   await press(page, 'Delete deck');
   await expect(dialog).toContainText('0 cards');
   await press(page, 'Delete');
-  await expect(page.locator('.deck-tile')).toHaveCount(3);
+  await expect(page.locator('.deck-tile')).toHaveCount(bundledDeckCount);
   await page.reload();
-  await expect(page.locator('.deck-tile')).toHaveCount(3);
+  await expect(page.locator('.deck-tile')).toHaveCount(bundledDeckCount);
   expect(errors).toEqual([]);
 });
 
@@ -180,4 +212,34 @@ test('rotate during study and manage a bookmarked card with long text', async ({
   await press(page, 'Saved', 'link');
   await expect(page.getByRole('heading', { name: 'No saved cards yet' })).toBeVisible();
   expect(await storedPhotoCount(page)).toBe(0);
+});
+
+test('open a long topic and study a later search result from Hobbies in both languages', async ({ page }) => {
+  await page.goto('/');
+  await press(page, 'Mở bộ Cảm xúc cá nhân, Ý kiến và Kinh nghiệm', 'link');
+  await expect(page.locator('h1')).toHaveText('Cảm xúc cá nhân, Ý kiến và Kinh nghiệm');
+  await checkLayout(page);
+  await page.locator('header select').selectOption('en');
+  await expect(page.locator('h1')).toHaveText('Personal Feelings, Opinions and Experiences');
+  await checkLayout(page);
+  await press(page, 'Back', 'link');
+  await press(page, 'Open Hobbies and Leisure', 'link');
+  const words = page.locator('.word-list strong');
+  await expect(words).toHaveCount(30);
+  await page.getByRole('searchbox').fill('photograph');
+  await expect(words).toHaveText(['photograph']);
+  await press(page, 'Study these cards');
+  await expect(page.locator('.study-progress')).toHaveText('Card 1 of 1');
+  await expect(page.locator('.part')).toHaveText('Noun and verb');
+  await page.locator('header select').selectOption('vi');
+  await expect(page.locator('.part')).toHaveText('Danh từ và động từ');
+  await checkLayout(page);
+  await page.getByRole('textbox').fill('photograph');
+  await press(page, 'Kiểm tra');
+  await expect(page.locator('.answer h3')).toHaveText('bức ảnh, chụp ảnh');
+  await page.reload();
+  await expect(page.locator('.answer h2')).toHaveText('photograph');
+  await expect(page.locator('.correct-count')).toContainText('1/20');
+  await expect(page.locator('.visual img')).toHaveJSProperty('complete', true);
+  await page.locator('.visual img').evaluate(node => (node as HTMLImageElement).decode());
 });
